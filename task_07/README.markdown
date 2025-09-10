@@ -254,7 +254,7 @@ Analysoi erityisesti sitä, onko linkitetyn listan toteutuksesi oikeasti sellain
 
 ## Lopuksi
 
-Kun olet valmis, varmista että sekä raportti että kaikki uusi ja muutettu koodi on paikallisessa git -repositoryssäsi ja myös etärepositoryssäsi (komennot `git commit`, tarvittaessa uusille tiedostoille `git add` sekä `git push`).
+Kun olet valmis, varmista että kaikki uusi ja muutettu koodi on paikallisessa git -repositoryssäsi ja myös etärepositoryssäsi (komennot `git commit`, tarvittaessa uusille tiedostoille `git add` sekä `git push`).
 
 ## Tietoja
 
