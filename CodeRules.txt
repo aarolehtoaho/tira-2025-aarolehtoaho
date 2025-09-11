@@ -57,4 +57,4 @@ HashTableDictionary.clear,mustnot,for
 HashTableDictionary.clear,mustnot,while
 PersonXMLToMarkdownHandler.startDocument,must,stack.clear()
 PersonXMLToMarkdownHandler.startElement,must,stack.push
-PersonXMLToMarkdownHandler.endElement,stack.pop()
+PersonXMLToMarkdownHandler.endElement,must,stack.pop()
