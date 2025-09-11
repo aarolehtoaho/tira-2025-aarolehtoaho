@@ -21,7 +21,7 @@ Puolitushaku vaatii lajitellun aineiston joten lajittelussa on *vertailtava* oli
 
 Kurssin alussa on usein ongelmia Javan olioiden vertailujen kanssa. **Älä** vertaile **olioiden** yhtäsuuruutta tai erisuuruutta **operaattoreilla** (`==, !=, <, >, <=, >=`), vaan käytä aina joko olion `equals` ja/tai `compareTo` -metodia (jos olion luokka toteuttaa rajapinnan `Comparable`), tai vertailijarajapinnan `Comparator` avulla. Mallia näet valmiina annetuista lajittelu- ja lineaarinen haku -algoritmeista.
 
-> **Lue** tarvittaessa lisätietoja lisäohjeesta [REVISIT-COMPARISONS.markdown](REVISIT-COMPARISONS.markdown), joka on tehty juuri siksi että tämän kanssa on usein ongelmia.
+> **Lue** tarvittaessa lisätietoja lisäohjeesta [SUPPORT-COMPARISONS.markdown](SUPPORT-COMPARISONS.markdown), joka on tehty juuri siksi että tämän kanssa on usein ongelmia.
 
 ## Taustaa tehtävälle
 
