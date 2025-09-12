@@ -88,6 +88,9 @@ public class CustomDate {
 	 * @throws IllegalStateException if the date is invalid after setting the month.
 	 */
 	public void setMonth(final int mm) throws IllegalArgumentException, IllegalStateException  {
+		if (day > daysInMonth(mm, year)) {
+			throw new IllegalArgumentException("Too many days (" + day + ") in month " + mm);
+		}
 		if (mm < 1 || mm > 12) {
 			throw new IllegalArgumentException("No such month");
 		}
@@ -113,6 +116,9 @@ public class CustomDate {
 	 */
 
 	public void setYear(final int yy) {
+		if (day > daysInMonth(month, yy)) {
+			throw new IllegalArgumentException("Too many days for a non leap year");
+		}
 		this.year = yy;
 		invariant();
 	}
@@ -133,7 +139,12 @@ public class CustomDate {
 				if (day + toAdd > CustomDate.daysInMonth(month, year)) {
 					toAdd -= remainingDays + 1;
 					day = 1;
-					month += 1;
+					if (month == 12) {
+						month = 1;
+						year++;
+					} else {
+						month++;
+					}
 				} else {
 					day += toAdd;
 					toAdd = 0;
@@ -162,12 +173,16 @@ public class CustomDate {
 				return 28;
 			}
 		default:
-			return -1;
+			throw new IllegalArgumentException("Parameter month has an illegal value");
 		}
 	}
 
 	private void invariant() {
-		
+		if (day == -1) {
+			throw new IllegalStateException("Invalid month");
+		}
+		if (day > daysInMonth(month, year)) {
+			throw new IllegalStateException("Too many days (" + day + ") in month " + month);
+		}
 	}
-	
 }
