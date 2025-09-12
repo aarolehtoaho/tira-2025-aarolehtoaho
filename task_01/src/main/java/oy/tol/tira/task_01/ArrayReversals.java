@@ -24,7 +24,10 @@ class ArrayReversals {
 		int index = 0;
 		int addIndex = input.length - 1;
 		for (/*empty*/; index < input.length - 1; index++) {
-			output[index] = Integer.valueOf(input[index]);
+			assert(index + addIndex == input.length - 1);
+			output[addIndex] = input[index];
+			assert(input[index].equals(output[addIndex]));
+			addIndex--;
 		}
 
 		postCondition(input, output);
