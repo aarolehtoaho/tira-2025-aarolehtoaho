@@ -18,12 +18,17 @@ class ArrayReversals {
 	 * @return Returns a new array where the elements of the input array are in reversed order.
 	 */	
 	static Integer [] reversed(Integer [] input) {
+		preCondition(input);
+
 		Integer [] output = new Integer[input.length];
 		int index = 0;
 		int addIndex = input.length - 1;
 		for (/*empty*/; index < input.length - 1; index++) {
 			output[index] = Integer.valueOf(input[index]);
 		}
+
+		postCondition(input, output);
+
 		return output;
 	}
 
@@ -36,4 +41,31 @@ class ArrayReversals {
 		return newArray;
 	}
 
+	private static void preCondition(Integer [] array) {
+		if (array == null) {
+			throw new IllegalArgumentException("Input array must not be null");
+		}
+		if (array.length < 2) {
+			throw new IllegalArgumentException("Input array must have at least two elements");
+		}
+		for (Integer value: array) {
+			if (value == null) {
+				throw new IllegalArgumentException("Array to reverse must not contain nulls");
+			}
+		}
+	}
+
+	private static void postCondition(final Integer [] input, final Integer [] output) {
+		assert(input.length == output.length);
+		for (int i = 0; i < input.length; i++) {
+			assert(input[i].equals(output[output.length - 1 - i]));
+			/*
+			3: Testing array with even (6) number of elements reversed()
+			Original:
+			[1, 2, 3, 4, 5, 6]
+			Exception in thread "main" java.lang.AssertionError
+        	at oy.tol.tira.task_01.ArrayReversals.postCondition(ArrayReversals.java:61)
+			*/
+		}
+	}
 }
