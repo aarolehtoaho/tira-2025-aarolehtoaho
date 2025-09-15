@@ -58,3 +58,8 @@ HashTableDictionary.clear,mustnot,while
 PersonXMLToMarkdownHandler.startDocument,must,stack.clear()
 PersonXMLToMarkdownHandler.startElement,must,stack.push
 PersonXMLToMarkdownHandler.endElement,must,stack.pop()
+BookBase.countUniqueWords,must,Character.isLetter
+BookBase.countUniqueWords,must,insert
+BookBase.report,must,FastSort
+BSTBookImplementation.createDataStructure,must,BSTFactory.createStringIntegerBST
+HashTableBookImplementation.createDataStructure,must,HashTableFactory.createHashTable
