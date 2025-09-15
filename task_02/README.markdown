@@ -70,7 +70,9 @@ Toteuta algoritmit `shared` -komponenttiin:
   * **Muista** soveltaa mitä opit invarianteista edellisessä tehtävässä! Käytä **esiehtojen** tarkistuksia algoritmien toteutuksessa. Voit katsoa mallia annettujen algoritmien esiehtojen tarkistuksista.
 
 4. Koska lineaarisessa haussa etsitään yhtäsuurta (`equals`) oliota, ja puolitushaussa sekä lajittelussa vertaillaan olioita etsittäessä oikeaa tietystä järjestyksestä, taulukkoon laitettavien olioiden luokan täytyy (lineaarista hakua varten) ylikuormittaa `equals` -metodi ja lajittelua ja puolitushakua varten toteuttaa `Comparable` -rajapinta.
-  * Tehtävässä lajitellaan ja haetaan `Person` -olioita. **Toteuta** `Person` -olion `equals` ja `compareTo` -metodit, siten että henkilöolion identiteetti määräytyy suku-, etu- ja keskimmäisen nimen mukaan, ja samalla tavalla (ja *tuossa samassa järjestyksessä* määräytyy myös `compareTo` -metodissa henkilöolioiden vertailujärjestys).
+  * Tehtävässä käsitellään `Person` -olioita. **Toteuta** `Person` -olion `equals` siten että henkilöolion identiteetti määräytyy henkilön tunnisteen (`id`) mukaan.
+  * Tehtävässä lajitellaan ja haetaan `Person` -olioita. **Toteuta** `Person` -olion `compareTo` -metodi siten että henkilöolioiden vertailujärjestys määräytyy suku-, etu- ja keskimmäisen nimen mukaan (ja *nimenomaan tuossa järjestyksessä*).
+
   * **Vältä** näissä toteutuksissa (aikatehokkuussyistä) muistin varaamista. **Älä** siis kutsu `Person.getFullName` -metodia, sillä se varaa muistia, joka on aina suhteellisen hidas operaatio. Vertaile suoraan henkilöolioiden jäsenmuuttujia, **kutsumatta mitään metodeja**.
 
 Jos etsittävää elementtiä ei löydy, **palauta arvo -1**.
@@ -92,7 +94,7 @@ Huomaa myös, että kun vertailet ensin sukunimiä, jos ne ovat erit (sukunimien
 
 Palauta suoraan se `String` -olioiden vertailun palauttama arvo `Person.compareTo`:sta kutsujalle. Arvo joka palautetaan **ei tarvitse olla** -1, 0 tai 1. Vaan se voi ihan hyvin olla < 0, 0 tai > 0. Näin `String`:kin tekee omassa `compareTo`:n toteutuksessaan, palautettu arvo kertoo merkkijonojen eron suuruudesta jotain.
 
-> Javassa oletus on muuten se, että jos `equals` palauttaa `true`, silloin `compareTo` palauttaa nollan. `Comparable` -rajapinnan dokumentaatiossa sanotaan: "It is strongly recommended (though not required) that natural orderings be consistent with equals.". Hyvästä syystä tästä voi poiketa, mutta silloin se on syytä erikseen aina ohjelmiston suunnitteluun kyseisen luokan kohdalla kerrottava, ja luokan toteutukseen kommenteissa mainittava.
+> Javassa oletus on muuten se, että jos `equals` palauttaa `true`, silloin `compareTo` palauttaa nollan. `Comparable` -rajapinnan dokumentaatiossa sanotaan: "It is strongly recommended (though not required) that natural orderings be consistent with equals.". Hyvästä syystä tästä voi poiketa, mutta silloin se on syytä erikseen aina ohjelmiston suunnitteluun kyseisen luokan kohdalla kerrottava, ja luokan toteutukseen kommenteissa mainittava. Katso onko `Person` -luokassa tähän liittyvää dokumentaatiota.
 
 Mikäli `BinarySearchTests` menee läpi, puolitushaku toimii. Jos `BinarySearchPersonTests` -testi ei mene läpi, vika on silloin siinä miten toteutit `Person`-olion metodit. Jos molemmat testit menevät läpi, teit oikein.
 
