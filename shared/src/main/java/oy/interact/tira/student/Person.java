@@ -146,7 +146,8 @@ public class Person implements Comparable<Person> {
 		if (another == null) {
 			return false;
 		}
-		if (another instanceof Person anotherPerson) {
+		if (another instanceof Person) {
+			Person anotherPerson = (Person)another;
 			if (this.id.equals(anotherPerson.id)) {
 				return true;
 			}
