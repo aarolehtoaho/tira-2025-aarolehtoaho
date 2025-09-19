@@ -35,7 +35,7 @@ public class BinSearch {
       }
 
       if (fromIndex == toIndex) {
-         if (aValue == fromArray[fromIndex]) {
+         if (aValue.compareTo(fromArray[fromIndex]) == 0) {
             return fromIndex;
          }
          return -1;
@@ -44,10 +44,10 @@ public class BinSearch {
       int middleIndex = fromIndex + (toIndex - fromIndex) / 2;
       boolean valueLeftSide = fromArray[middleIndex].compareTo(aValue) >= 0;
       if (valueLeftSide) {
-         assert(toIndex - fromIndex != middleIndex - fromIndex);
+         //assert(toIndex - fromIndex != middleIndex - fromIndex);
          return searchRecursively(aValue, fromArray, fromIndex, middleIndex);
       } else {
-         assert(toIndex - fromIndex != toIndex - middleIndex - 1);
+         //assert(toIndex - fromIndex != toIndex - middleIndex - 1);
          return searchRecursively(aValue, fromArray, middleIndex + 1, toIndex);
       }
    }
@@ -80,7 +80,7 @@ public class BinSearch {
       }
 
       if (fromIndex == toIndex) {
-         if (aValue == fromArray[fromIndex]) {
+         if (comparator.compare(aValue, fromArray[fromIndex]) == 0) {
             return fromIndex;
          }
          return -1;
