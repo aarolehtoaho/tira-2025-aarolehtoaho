@@ -42,12 +42,14 @@ public class BinSearch {
       }
 
       int middleIndex = fromIndex + (toIndex - fromIndex) / 2;
-      if (fromArray[middleIndex].compareTo(aValue) <= 0) {
-         assert(toIndex - fromIndex == toIndex - middleIndex);
-         return searchRecursively(aValue, fromArray, middleIndex, toIndex);
+      boolean valueLeftSide = fromArray[middleIndex].compareTo(aValue) >= 0;
+      if (valueLeftSide) {
+         assert(toIndex - fromIndex != middleIndex - fromIndex);
+         return searchRecursively(aValue, fromArray, fromIndex, middleIndex);
+      } else {
+         assert(toIndex - fromIndex != toIndex - middleIndex - 1);
+         return searchRecursively(aValue, fromArray, middleIndex + 1, toIndex);
       }
-      assert(toIndex - fromIndex == middleIndex - 1 - fromIndex);
-      return searchRecursively(aValue, fromArray, fromIndex, middleIndex - 1);
    }
 
    ///////////////////////////////////////////
@@ -85,10 +87,11 @@ public class BinSearch {
       }
 
       int middleIndex = fromIndex + (toIndex - fromIndex) / 2;
-      if (comparator.compare(fromArray[middleIndex], aValue) <= 0) {
-         return searchRecursively(aValue, fromArray, middleIndex, toIndex, comparator);
+      boolean valueLeftSide = comparator.compare(fromArray[middleIndex], aValue) >= 0;
+      if (valueLeftSide) {
+         return searchRecursively(aValue, fromArray, fromIndex, middleIndex, comparator);
+      } else {
+         return searchRecursively(aValue, fromArray, middleIndex + 1, toIndex, comparator);   
       }
-      return searchRecursively(aValue, fromArray, fromIndex, middleIndex - 1, comparator);
    }
-
 }
