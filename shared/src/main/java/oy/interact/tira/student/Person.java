@@ -125,7 +125,7 @@ public class Person implements Comparable<Person> {
 		this.age = age;
 	}
 
-	// STUDENTS TODO implement equals
+	// STUDENTS implement equals
 	/**
 	 * Compares if two persons are equal. Returns true only if
 	 * - parameter another is an instance of Person
@@ -143,10 +143,18 @@ public class Person implements Comparable<Person> {
 	 */
 	@Override
 	public boolean equals(Object another) {
+		if (another == null) {
+			return false;
+		}
+		if (another instanceof Person anotherPerson) {
+			if (this.id.equals(anotherPerson.id)) {
+				return true;
+			}
+		}
 		return false;
 	}
 
-	// STUDENTS TODO implement compareTo
+	// STUDENTS implement compareTo
 	/**
 	 * Compares two persons for ordering.
 	 * 
@@ -165,7 +173,17 @@ public class Person implements Comparable<Person> {
 	 */
 	@Override
 	public int compareTo(Person another) {
-		return Integer.MIN_VALUE;
+		if (another == null) {
+			throw new IllegalArgumentException("another is null");
+		}
+
+		if (this.lastName.compareTo(another.lastName) != 0) {
+			return this.lastName.compareTo(another.lastName);
+		}
+		if (this.firstName.compareTo(another.firstName) != 0) {
+			return this.firstName.compareTo(another.firstName);
+		}
+		return this.middleName.compareTo(another.middleName);
 	}
 
 	@Override
