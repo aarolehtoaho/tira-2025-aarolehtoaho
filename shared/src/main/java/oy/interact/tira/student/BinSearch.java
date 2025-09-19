@@ -29,7 +29,8 @@ public class BinSearch {
     */
    public static <T extends Comparable<T>> int searchRecursively(T aValue, T[] fromArray, int fromIndex,
          int toIndex) {
-      if (fromIndex < 0 || toIndex < 0 || fromIndex > toIndex || fromArray == null || aValue == null) {
+      if (fromIndex < 0 || toIndex < 0 || fromIndex > toIndex ||
+          fromArray == null || aValue == null || toIndex >= fromArray.length) {
          throw new IllegalArgumentException("Invalid arguments");
       }
 
@@ -40,11 +41,13 @@ public class BinSearch {
          return -1;
       }
 
-      int middleIndex = fromIndex + (toIndex - fromIndex) / 2; // Avoids integer overflow
+      int middleIndex = fromIndex + (toIndex - fromIndex) / 2;
       if (fromArray[middleIndex].compareTo(aValue) <= 0) {
+         assert(toIndex - fromIndex == toIndex - middleIndex);
          return searchRecursively(aValue, fromArray, middleIndex, toIndex);
       }
-      return searchRecursively(aValue, fromArray, fromIndex, middleIndex + 1);
+      assert(toIndex - fromIndex == middleIndex - 1 - fromIndex);
+      return searchRecursively(aValue, fromArray, fromIndex, middleIndex - 1);
    }
 
    ///////////////////////////////////////////
@@ -69,8 +72,23 @@ public class BinSearch {
     */
    public static <T> int searchRecursively(T aValue, T[] fromArray, int fromIndex,
          int toIndex, Comparator<T> comparator) {
-      return Integer.MAX_VALUE;
-      // STUDENTS TODO recursive implementation
+      if (fromIndex < 0 || toIndex < 0 || fromIndex > toIndex || fromArray == null
+       || aValue == null || comparator == null || toIndex >= fromArray.length) {
+         throw new IllegalArgumentException("Invalid arguments");
+      }
+
+      if (fromIndex == toIndex) {
+         if (aValue == fromArray[fromIndex]) {
+            return fromIndex;
+         }
+         return -1;
+      }
+
+      int middleIndex = fromIndex + (toIndex - fromIndex) / 2;
+      if (comparator.compare(fromArray[middleIndex], aValue) <= 0) {
+         return searchRecursively(aValue, fromArray, middleIndex, toIndex, comparator);
+      }
+      return searchRecursively(aValue, fromArray, fromIndex, middleIndex - 1, comparator);
    }
 
 }
