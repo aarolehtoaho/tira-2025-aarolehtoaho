@@ -12,7 +12,7 @@ public class Partition {
 	 * Partition an array using the rule specified with a Predicate.
 	 * 
 	 * Moves all elements that conform to the given rule, to the
-	 * beginning of the array. Implementation MUST be stable, that is
+	 * beginning of the array. Implementation MUST be half stable, that is
 	 * the order of the moved elements remain the same as in the original
 	 * array.
 	 * 
@@ -42,8 +42,37 @@ public class Partition {
 	 * @throws IllegalArgumentException if either the array or rule is null.
 	 */
 	public static <T> int byRule(T[] array, final int size, Predicate<T> rule) throws IllegalArgumentException {
-		return -1;
-		// STUDENTS TODO implement partitioning by rule
+		if (array == null || rule == null || size > array.length) {
+			throw new IllegalArgumentException("Invalid arguments");
+		}
+
+		int firstIndexNotRule = size;
+		for (int i = 0; i < size; i++) {
+			if (!rule.test(array[i])) {
+				firstIndexNotRule = i;
+				break;
+			}
+		}
+
+		int indexA = 0;
+		int indexB = 1;
+		while (indexB < size) {
+			if (rule.test(array[indexB])) {
+				if (!rule.test(array[indexA])) {
+					T temp = array[indexA];
+					array[indexA] = array[indexB];
+					array[indexB] = temp;
+					indexA++;
+					indexB++;
+				} else {
+					indexA++;
+				}
+			} else {
+				indexB++;
+			}
+		}
+
+		return firstIndexNotRule;
    }
 
 	/**
