@@ -228,10 +228,10 @@ public class Shapes {
             operationCount = 0;
             scheduleTimer();
         } else {
-            // STUDENT TODO: change this following the task instructions, step by step!
-            // int firstNotSelectedIndex = Partition.byRule(shapeArray, count, shape -> shape.isSelected());
-            // removeFrom(firstNotSelectedIndex);
-            // shapeArray = Partition.filter(shapeArray, count, shape -> shape.isSelected());
+            //int firstNotSelectedIndex = Partition.byRule(shapeArray, count, shape -> shape.isSelected());
+            //removeFrom(firstNotSelectedIndex);
+            shapeArray = Partition.filter(shapeArray, count, shape -> shape.isSelected());
+            count = shapeArray.length;
         }
     }
 
@@ -244,11 +244,19 @@ public class Shapes {
      * @param index The index from which (inclusive) to start nulling elements.
      */
     public void removeFrom(int index) {
-        // STUDENT TODO implement this following the instructions.
-        // When ever you null an object in the loop, do also this:
-        // if (null != listener) {
-        //     listener.shapesChanged();
-        // }
+        if (shapeArray == null) {
+            return;
+        }
+
+        for (int i = index; i < shapeArray.length; i++) {
+            shapeArray[i] = null;
+            if (listener != null) {
+                listener.shapesChanged();
+            }
+        }
+        if (index < this.count) {
+            this.count = index;
+        }
     }
 
 

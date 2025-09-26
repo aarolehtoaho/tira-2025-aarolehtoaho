@@ -84,8 +84,16 @@ public class Partition {
 	 * @throws IllegalArgumentException if either the array or rule is null.
 	 */
 	public static <T> T [] filter(final T [] array, int count, Predicate<T> predicate) throws IllegalArgumentException {
-		return null;
-		// STUDENTS TODO implement filtering by rule, using Partition.byRule
+		if (array == null || count > array.length || predicate == null) {
+			throw new IllegalArgumentException("Invalid arguments");
+		}
+
+		T arrayCopy[] = ArrayUtils.copyOf(array);
+		int indexToRemoveFrom = byRule(arrayCopy, count, predicate);
+		
+		T result[] = ArrayUtils.copyOf(arrayCopy, indexToRemoveFrom);
+
+		return result;
 	}
 
 }
