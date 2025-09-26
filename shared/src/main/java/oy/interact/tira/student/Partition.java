@@ -46,17 +46,9 @@ public class Partition {
 			throw new IllegalArgumentException("Invalid arguments");
 		}
 
-		int firstIndexNotRule = size;
-		for (int i = 0; i < size; i++) {
-			if (!rule.test(array[i])) {
-				firstIndexNotRule = i;
-				break;
-			}
-		}
-
 		int indexA = 0;
 		int indexB = 1;
-		while (indexB < size) {
+		while (indexB < size && indexA < size) {
 			if (rule.test(array[indexB])) {
 				if (!rule.test(array[indexA])) {
 					T temp = array[indexA];
@@ -66,13 +58,18 @@ public class Partition {
 					indexB++;
 				} else {
 					indexA++;
+					if (indexA == indexB) {
+						indexB++;
+					}
 				}
 			} else {
 				indexB++;
 			}
 		}
 
-		return firstIndexNotRule;
+		assert(indexA <= size);
+
+		return indexA;
    }
 
 	/**
