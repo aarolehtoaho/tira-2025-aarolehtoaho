@@ -15,7 +15,47 @@ public class FastSort {
    ////////////////////////////////////
 
    public static <E extends Comparable<E>> void sort(E[] array, int begin, int end) {
-      throw new NotYetImplementedException("FastSort not yet implemented");
+      if (end <= begin) {
+         return;
+      }
+      if (begin == end - 1) {
+         if (array[begin].compareTo(array[end]) > 0) {
+            ArrayUtils.swap(array, begin, end);
+         }
+         return;
+      }
+
+      int middleIndex = begin + (end - begin) / 2;
+      E pivotValue = array[middleIndex];
+
+      ArrayUtils.swap(array, middleIndex, end);
+
+      int leftIndex = begin;
+      int rightIndex = end - 1;
+      while (rightIndex > leftIndex) {
+         if (array[leftIndex].compareTo(pivotValue) <= 0) {
+            leftIndex++;
+            if (leftIndex > end - 1) {
+               return;
+            }
+            continue;
+         }
+         if (array[rightIndex].compareTo(pivotValue) >= 0) {
+            rightIndex--;
+            if (rightIndex < 0) {
+               return;
+            }
+            continue;
+         }
+         if (rightIndex > leftIndex) {
+            ArrayUtils.swap(array, leftIndex, rightIndex);
+         } else {
+            ArrayUtils.swap(array, end, leftIndex);
+         }
+      }
+
+      sort(array, 0, leftIndex - 1);
+      sort(array, leftIndex + 1, end);
    }
 
 
