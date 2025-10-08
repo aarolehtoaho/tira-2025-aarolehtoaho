@@ -2,8 +2,6 @@ package oy.interact.tira.student;
 
 import java.util.Comparator;
 
-import oy.interact.tira.util.NotYetImplementedException;
-
 public class FastSort {
 
 	private FastSort() {
@@ -68,11 +66,54 @@ public class FastSort {
    ///////////////////////////////////////////////////////
 
    public static <E> void sort(E[] array, Comparator<E> comparator) {
-      throw new NotYetImplementedException("FastSort not yet implemented");
+      sort(array, 0, array.length - 1, comparator);
    }
 
    public static <E> void sort(E[] array, int begin, int end, Comparator<E> comparator) {
-      throw new NotYetImplementedException("FastSort not yet implemented");
-   }
+      if (end <= begin) {
+         return;
+      }
+      if (begin == end - 1) {
+         if (comparator.compare(array[begin], array[end]) > 0) {
+            ArrayUtils.swap(array, begin, end);
+         }
+         return;
+      }
 
+      int middleIndex = begin + (end - begin) / 2;
+      E pivotValue = array[middleIndex];
+
+      ArrayUtils.swap(array, middleIndex, end);
+
+      int leftIndex = begin;
+      int rightIndex = end - 1;
+      while (true) {
+         if (comparator.compare(array[leftIndex], pivotValue) <= 0) {
+            leftIndex++;
+            if (leftIndex > end - 1) {
+               sort(array, begin, end - 1, comparator);
+               return;
+            }
+            continue;
+         }
+         if (comparator.compare(array[rightIndex], pivotValue) >= 0) {
+            rightIndex--;
+            if (rightIndex < 0) {
+               ArrayUtils.swap(array, end, begin);
+               sort(array, begin + 1, end, comparator);
+               return;
+            }
+            continue;
+         }
+         if (rightIndex > leftIndex) {
+            ArrayUtils.swap(array, leftIndex, rightIndex);
+         } else {
+            ArrayUtils.swap(array, end, leftIndex);
+            break;
+         }
+      }
+
+      sort(array, begin, leftIndex - 1, comparator);
+      sort(array, leftIndex + 1, end, comparator);
+   }
 }
