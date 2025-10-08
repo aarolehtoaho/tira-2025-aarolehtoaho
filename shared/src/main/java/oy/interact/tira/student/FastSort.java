@@ -32,10 +32,11 @@ public class FastSort {
 
       int leftIndex = begin;
       int rightIndex = end - 1;
-      while (rightIndex > leftIndex) {
+      while (true) {
          if (array[leftIndex].compareTo(pivotValue) <= 0) {
             leftIndex++;
             if (leftIndex > end - 1) {
+               sort(array, begin, end - 1);
                return;
             }
             continue;
@@ -43,6 +44,8 @@ public class FastSort {
          if (array[rightIndex].compareTo(pivotValue) >= 0) {
             rightIndex--;
             if (rightIndex < 0) {
+               ArrayUtils.swap(array, end, begin);
+               sort(array, begin + 1, end);
                return;
             }
             continue;
@@ -51,10 +54,11 @@ public class FastSort {
             ArrayUtils.swap(array, leftIndex, rightIndex);
          } else {
             ArrayUtils.swap(array, end, leftIndex);
+            break;
          }
       }
 
-      sort(array, 0, leftIndex - 1);
+      sort(array, begin, leftIndex - 1);
       sort(array, leftIndex + 1, end);
    }
 
