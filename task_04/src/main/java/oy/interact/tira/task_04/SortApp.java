@@ -123,12 +123,36 @@ public class SortApp {
 
 		// 1. Sort the array using fast sort algorithm, by last name length,
 		// in ascending (natural) order.
+		Comparator<Person> comparator = (final Person first, final Person second) -> {
+			Integer firstLength = first.getLastName().length();
+			Integer secondLength = second.getLastName().length();
+			return firstLength.compareTo(secondLength);
+		};
+		FastSort.sort(persons, comparator);
 		// 2. Then print out the person with shortest last name (first in array),
+		Person shortestName = persons[0];
+		System.out.printf("Shortest last name was %s, age %d, %d characters%n",
+			shortestName.getFullName(), shortestName.getAge(), shortestName.getLastName().length());
 		// 3. and print also the person with the longest last name (last in array)
 		// and also the length of those names.
+		Person longestName = persons[persons.length - 1];
+		System.out.printf("Longest last name was %s, age %d, %d characters%n",
+			longestName.getFullName(), longestName.getAge(), longestName.getLastName().length());
 		// 4. Then go through the array in order, and count the occurrence of each name
 		// length, printing out the length of the last name and the occurrence count
 		// of the name, as in the readme example.
+		int count = 1;
+		totalCount = 1;
+		for (int i = 1; i < persons.length; i++) {
+			totalCount++;
+			if (comparator.compare(persons[i - 1], persons[i]) == 0) {
+				count++;
+			} else {
+				System.out.printf("Name length:%6d count: %d%n", persons[i - 1].getLastName().length(), count);
+				count = 1;
+			}
+		}
+		System.out.printf("Name length:%6d count: %d%n", persons[totalCount - 1].getLastName().length(), count);
 		//
 		// Do not print out all the names in the array, but only when the name
 		// changes, then print the name and the count.
