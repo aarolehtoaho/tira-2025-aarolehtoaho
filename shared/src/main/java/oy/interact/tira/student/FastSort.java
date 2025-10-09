@@ -31,28 +31,23 @@ public class FastSort {
       int leftIndex = begin;
       int rightIndex = end - 1;
       while (true) {
-         if (array[leftIndex].compareTo(pivotValue) <= 0) {
+         boolean leftUnderPivot = (array[leftIndex].compareTo(pivotValue) <= 0);
+         boolean rightOverPivot = (array[rightIndex].compareTo(pivotValue) >= 0);
+         if (leftUnderPivot) {
             leftIndex++;
-            if (leftIndex > end - 1) {
-               sort(array, begin, end - 1);
-               return;
-            }
-            continue;
          }
-         if (array[rightIndex].compareTo(pivotValue) >= 0) {
+         if (rightOverPivot) {
             rightIndex--;
-            if (rightIndex < 0) {
-               ArrayUtils.swap(array, end, begin);
-               sort(array, begin + 1, end);
-               return;
-            }
+         }
+         if (leftIndex > rightIndex) {
+            ArrayUtils.swap(array, end, leftIndex); // Move pivot back
+            break;
+         }
+         if (leftUnderPivot || rightOverPivot) {
             continue;
          }
          if (rightIndex > leftIndex) {
             ArrayUtils.swap(array, leftIndex, rightIndex);
-         } else {
-            ArrayUtils.swap(array, end, leftIndex);
-            break;
          }
       }
 
@@ -88,31 +83,26 @@ public class FastSort {
       int leftIndex = begin;
       int rightIndex = end - 1;
       while (true) {
-         if (comparator.compare(array[leftIndex], pivotValue) <= 0) {
+         boolean leftUnderPivot = (comparator.compare(array[leftIndex], pivotValue) <= 0);
+         boolean rightOverPivot = (comparator.compare(array[rightIndex], pivotValue) >= 0);
+         if (leftUnderPivot) {
             leftIndex++;
-            if (leftIndex > end - 1) {
-               sort(array, begin, end - 1, comparator);
-               return;
-            }
-            continue;
          }
-         if (comparator.compare(array[rightIndex], pivotValue) >= 0) {
+         if (rightOverPivot) {
             rightIndex--;
-            if (rightIndex < 0) {
-               ArrayUtils.swap(array, end, begin);
-               sort(array, begin + 1, end, comparator);
-               return;
-            }
+         }
+         if (leftIndex > rightIndex) {
+            ArrayUtils.swap(array, end, leftIndex); // Move pivot back
+            break;
+         }
+         if (leftUnderPivot || rightOverPivot) {
             continue;
          }
          if (rightIndex > leftIndex) {
             ArrayUtils.swap(array, leftIndex, rightIndex);
-         } else {
-            ArrayUtils.swap(array, end, leftIndex);
-            break;
          }
       }
-
+      
       sort(array, begin, leftIndex - 1, comparator);
       sort(array, leftIndex + 1, end, comparator);
    }
