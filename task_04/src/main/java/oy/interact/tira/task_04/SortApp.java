@@ -30,7 +30,7 @@ public class SortApp {
 	private static FileWriter writer = null;
 	private static Measurement currentMeasurement = new Measurement();
 
-	private static boolean printDetails = true;
+	private static boolean printDetails = false;
 
 	public static void main(String[] args) {
 
@@ -42,15 +42,15 @@ public class SortApp {
 			writer = new FileWriter(new File("measurements.csv"));
 			writer.write("N,InsertionSort,FastSort,Filtering\n");
 
-			final int MIN_VALUE = 100_000;
-			final int MAX_VALUE = 100_000;
+			final int MIN_VALUE = 1_000;
+			final int MAX_VALUE = 350_000;
 			final int STEP_INCREASE = 1_000;
 			for (int size_of_n = MIN_VALUE; size_of_n <= MAX_VALUE; size_of_n += STEP_INCREASE) {
 				Person[] persons = PersonUtils.createPersons(size_of_n);
 				currentMeasurement.n = persons.length;
-				ArrayUtils.shuffle(persons);
-				if (printDetails) System.out.println("\nStarting to count by using SimpleSort.insertionSort...");
-				countByInsertionSorting(persons);
+				//ArrayUtils.shuffle(persons);
+				//if (printDetails) System.out.println("\nStarting to count by using SimpleSort.insertionSort...");
+				//countByInsertionSorting(persons);
 
 				ArrayUtils.shuffle(persons);
 				if (printDetails) System.out.println("\nStarting to count by using FastSort.sort...");
