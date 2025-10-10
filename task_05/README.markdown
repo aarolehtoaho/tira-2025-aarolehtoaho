@@ -155,6 +155,10 @@ Jos sinulla ei ole tarvittavaa *kahta* muodostinta (*constructor*) pino-luokassa
 
 > Keksitkö mitään hyviä syitä sille, miksi tuo toinen parametrillinen versio on kätevä olla olemassa?
 
+(errata: "StackInterface:n kommenteissa kuitenkin push -metodissa on: "@param element The element to push, must not be null, if it is, throw NullPointerException." ja "@throws NullPointerException if the element pushed is null."
+
+Noudata readme:n ohjeita koska tehtävän testi tarkistaa että heitetty poikkeus on IllegalArgumentException. Näin korjataan ohjeiden ristiriitaisuus helpoimman kautta.")
+
 Muistaa antaa kaikille jäsenmuuttujille järkevät arvot muodostimissa. Tarkista myös *esiehdot*, että parametreina annetut muuttujat ovat järkeviä, ja heitä tarvittaessa poikkeus `IllegalArgumentException`, kuten olet aiemmissa tehtävissä oppinut. Rajapintaluokan metodien esittelyt antavat vihjeitä siitä mitä poikkeuksia kukin metodi voisi heittää.
 
 **Testaa** toteutustasi ensin **vain** testiluokan `StackTests` kautta. Testi löytyy hakemistosta `task_05`.
