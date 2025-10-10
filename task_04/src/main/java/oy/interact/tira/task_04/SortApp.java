@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.util.Comparator;
+import java.util.function.BiPredicate;
 
 import oy.interact.tira.student.Partition;
 import oy.interact.tira.student.Person;
@@ -171,13 +172,31 @@ public class SortApp {
 		// 1. Do _not_ sort the array at all, that is not needed here.
 		// 2. Use ArrayUtils.findEdgeValue to find the person with
 		// the shortest last name. Get the length of that last name.
+		BiPredicate<Person, Person> shorterNameBiPredicate = (value1, value2) -> value1.getLastName().length() < value2.getLastName().length();
+		Person shortestName = ArrayUtils.findEdgeValue(persons, shorterNameBiPredicate);
+		int shortestNameLength = shortestName.getLastName().length();
+		System.out.printf("Shortest last name was %s, age %d, %d characters%n",
+			shortestName.getFullName(), shortestName.getAge(), shortestNameLength);
 		// 3. Use ArrayUtils.findEdgeValue to find the person with the
 		// longest last name. Get the length of that name.
+		BiPredicate<Person, Person> longerNameBiPredicate = (value1, value2) -> value1.getLastName().length() > value2.getLastName().length();
+		Person longestName = ArrayUtils.findEdgeValue(persons, longerNameBiPredicate);
+		int longestNameLength = longestName.getLastName().length();
+		System.out.printf("Longest last name was %s, age %d, %d characters%n",
+			longestName.getFullName(), longestName.getAge(), longestNameLength);
 		// 4. In a loop, _filter_ the array by the last name lengths,
 		// between the values shortestNameLength...longestNameLength,
 		// one last name length at a time. filter returns an array
 		// with only those last names with the specified name length.
 		// Print out the length of the last name and count of those names.
+		for (int nameLength = shortestNameLength; nameLength <= longestNameLength; nameLength++) {
+			final int targetLength = nameLength;
+			Person[] validPersons = Partition.filter(persons, persons.length, (person) -> person.getLastName().length() == targetLength);
+			if (validPersons.length > 0) {
+				System.out.printf("Name length:%6d count: %d%n", targetLength, validPersons.length);
+			}
+			totalCount += validPersons.length;
+		}
 		//
 		// Do not print out all the names in the array, but only when the name
 		// changes, then print the name and the count.
