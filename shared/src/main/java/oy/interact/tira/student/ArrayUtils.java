@@ -78,7 +78,20 @@ public class ArrayUtils {
     * @throws IllegalArgumentException if parameters are not valid
     */
    public static <T> T findEdgeValue(T [] fromArray, BiPredicate<T, T> usingPredicate) throws IllegalArgumentException {
-      throw new NotYetImplementedException("task_04 ArrayUtils.findEdgeValue() not yet implemented");
+      if (fromArray == null || usingPredicate == null || fromArray.length == 0) {
+         throw new IllegalArgumentException("Invalid arguments");
+      }
+      if (fromArray.length == 1) {
+         return fromArray[0];
+      }
+
+      T resultValue  = usingPredicate.test(fromArray[0], fromArray[1]) ? fromArray[0] : fromArray[1];
+      for (int i = 2; i < fromArray.length; i++) {
+         if (!usingPredicate.test(resultValue, fromArray[i])) {
+            resultValue = fromArray[i];
+         }
+      }
+      return resultValue;
    }
 
    /**
