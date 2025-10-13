@@ -14,8 +14,7 @@ public class PersonXMLToMarkdownHandler extends DefaultHandler {
 
     // If print is true, then code must print out error information to System.err
     private boolean print = true;    
-    // STUDENT TODO: define a member variable for a StackInterface of Strings using StackInterface and StackFactory.
-
+    private StackInterface<String> stack = StackFactory.createStringStack();
     private int personNumber = 1;
     private StringBuilder docBuilder = null;
 
@@ -52,8 +51,7 @@ public class PersonXMLToMarkdownHandler extends DefaultHandler {
 
     @Override
     public void startDocument() throws SAXException {
-        // STUDENT TODO: Reset the stack by calling clear() so that is
-        // resetted to empty state before starting to handle a new XML document.
+        this.stack.clear();
 
         docBuilder = new StringBuilder();
         personNumber = 0;
@@ -63,12 +61,22 @@ public class PersonXMLToMarkdownHandler extends DefaultHandler {
     public void endDocument() throws SAXException {
         docBuilder.append("\n\n# Summary of records:\n\n");
         docBuilder.append(String.format(" * Persons in document: %d%n%n---%n", personNumber));
-        // STUDENT TODO: check that stack has nothing inside,
-        // otherwise XML is not valid (think why!?), and
-        // in this situation you should:
-        // 1. Append an error string information to docBuilder
-        // 2. If member variable print is true, print error information also, using System.err.println.
-        // 3. Finally, throw SAXException
+
+        if (!this.stack.isEmpty()) {
+            // 1. Append an error string information to docBuilder
+            docBuilder.append("ERROR: document has unclosed element \"");
+            docBuilder.append(this.stack.peek());
+            docBuilder.append("\".");
+            // 2. If member variable print is true, print error information also, using System.err.println.
+            if (print) {
+                System.err.println("ERROR: document has unclosed element \"");
+                System.err.println(this.stack.peek());
+                System.err.println("\".");
+            }
+            // 3. Finally, throw SAXException
+            throw new SAXException("Invalid document");
+        }
+
     }
 
     @Override
@@ -107,21 +115,22 @@ public class PersonXMLToMarkdownHandler extends DefaultHandler {
                 System.out.print(number);
             }
         }
-        // STUDENT TODO: push the element name (qName parameter) to stack to validate the correctness of the XML.
-        // - When an XML element starts, the next ending element must be an element with the same name.
-        // - So, push the start element to stack, and then in endElement, check that these match.
+        stack.push(qName);
     }
 
     @Override
     public void endElement(String uri, String localName, String qName) throws SAXException {
-        // STUDENT TODO: we have a XML element ending, so stack must have the corresponsing start element at the top!
-        // If stack is empty, then this is an extra closing XML element, then you must
-        //  throw a SAXException, with an error message.
-        // If XML start element (from the top of the stack) and end element name (qName parameter) do not match, throw a
-        // SAXException.
-        // 
-        // Before throwing the exceptions, if print is true, print error information
-        // also, using System.err.println. After that, throw.
+        if (stack.isEmpty()) {
+            String message = "ERROR: Extra closing element found: " + qName;
+            System.err.println(message);
+            throw new SAXException(message);
+        }
+        String openedElement = stack.pop();
+        if (!openedElement.equals(qName)) {
+            String message = "ERROR: Mismatching elements: " + openedElement + ", " + qName;
+            System.err.println(message);
+            throw new SAXException(message);
+        }
     }
 
     @Override
