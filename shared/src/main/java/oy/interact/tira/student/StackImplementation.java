@@ -13,6 +13,11 @@ public class StackImplementation<E> implements StackInterface<E> {
         this.array = (E[])new Object[DEFAULT_STACK_SIZE];
         this.top = -1;
     }
+    @SuppressWarnings("unchecked")
+    public StackImplementation(int size) {
+        this.array = (E[])new Object[size];
+        this.top = -1;
+    }
 
     @Override
     public int capacity() {
@@ -21,7 +26,8 @@ public class StackImplementation<E> implements StackInterface<E> {
     @Override
     public void push(E element) throws OutOfMemoryError, NullPointerException {
         if (element == null) {
-            throw new NullPointerException("Element is null");
+            //throw new NullPointerException("Element is null");
+            throw new IllegalArgumentException("Element is null");
         }
         if (this.top == capacity() - 1) {
             reallocate();
