@@ -36,17 +36,16 @@ public class StackImplementation<E> implements StackInterface<E> {
     }
     @Override
     public E pop() throws IllegalStateException {
-        if (top == -1) {
+        if (isEmpty()) {
             throw new IllegalStateException("Stack is empty");
         }
         E poppedElement = array[top];
-        array[top] = null;
-        top--;
+        array[top--] = null;
         return poppedElement;
     }
     @Override
     public E peek() throws IllegalStateException {
-        if (top == -1) {
+        if (isEmpty()) {
             throw new IllegalStateException("Stack is empty");
         }
         return array[top];
@@ -82,13 +81,13 @@ public class StackImplementation<E> implements StackInterface<E> {
     }
 
     private void reallocate() throws OutOfMemoryError {
-        if (this.array.length > Integer.MAX_VALUE / 2) {
+        if (capacity() > Integer.MAX_VALUE / 2) {
             throw new OutOfMemoryError("Array has max capacity");
         }
-        int newSize = this.array.length * 2;
+        int newCapacity = capacity() * 2;
         @SuppressWarnings("unchecked")
-        E[] newArray = (E[])new Object[newSize];
-        for (int i = 0; i < this.array.length; i++) {
+        E[] newArray = (E[])new Object[newCapacity];
+        for (int i = 0; i < size(); i++) {
             newArray[i] = this.array[i];
         }
         this.array = newArray;
