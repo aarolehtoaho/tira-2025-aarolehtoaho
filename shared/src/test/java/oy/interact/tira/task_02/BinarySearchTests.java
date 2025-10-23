@@ -111,10 +111,10 @@ class BinarySearchTests {
 			long start = 0;
 			long linearDuration = 0;
 			while (counter-- >= 0) {
-				int toFind = tlr.nextInt(0, array.length);
+				int toFind = tlr.nextInt(1, array.length);
 				start = System.nanoTime();
 				int linearIndex = LinearSearchArray.search(toFind, array, 0, array.length);
-				assertTrue(linearIndex >= 0, () -> "Binary search could not find the element to search");
+				assertTrue(linearIndex >= 0, () -> "Linear search could not find the element to search");
 				linearDuration += System.nanoTime() - start;
 				System.out.println("Index of " + toFind + " is: " + linearIndex);
 			}
