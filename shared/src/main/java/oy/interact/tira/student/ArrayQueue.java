@@ -122,8 +122,10 @@ public class ArrayQueue<E> implements QueueInterface<E> {
                 copyIndex = 0;
             }
         }
+        int oldSize = size();     
         this.array = newArray;
         head = 0;
-        tail = index - 1;
+        tail = index;
+        assert size() == oldSize;
     }
 }
