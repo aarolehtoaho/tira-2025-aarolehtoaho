@@ -31,7 +31,7 @@ public class ArrayQueue<E> implements QueueInterface<E> {
     @Override
     public void enqueue(E element) throws OutOfMemoryError, NullPointerException {
         if (element == null) {
-            throw new IllegalArgumentException("Element is null");
+            throw new NullPointerException("Element is null");
         }
         if (size() == capacity()) {
             reallocate();
@@ -58,19 +58,25 @@ public class ArrayQueue<E> implements QueueInterface<E> {
     @Override
     public E element() throws IllegalStateException {
         if (isEmpty()) {
-            throw new IllegalArgumentException("Queue is empty");
+            throw new IllegalStateException("Queue is empty");
         }
         return this.array[head];
     }
 
     @Override
     public int size() {
-        return Math.abs(tail - head);
+        if (head == tail) {
+            return array[head] == null ? 0 : capacity();
+        }
+        if (tail > head) {
+            return tail - head;
+        }
+        return capacity() - (head - tail);
     }
 
     @Override
     public boolean isEmpty() {
-        return head == tail;
+        return size() == 0;
     }
 
     @SuppressWarnings("unchecked")
