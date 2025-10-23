@@ -6,7 +6,7 @@ public class StackImplementation<E> implements StackInterface<E> {
     private E[] array;
     private int top;
 
-    private final int DEFAULT_STACK_SIZE = 32;
+    private static final int DEFAULT_STACK_SIZE = 32;
 
     @SuppressWarnings("unchecked")
     public StackImplementation() {
@@ -29,11 +29,10 @@ public class StackImplementation<E> implements StackInterface<E> {
             //throw new NullPointerException("Element is null");
             throw new IllegalArgumentException("Element is null");
         }
-        if (this.top == capacity() - 1) {
+        if (size() == capacity()) {
             reallocate();
         }
-        top++;
-        this.array[top] = element;
+        this.array[++top] = element;
     }
     @Override
     public E pop() throws IllegalStateException {
@@ -41,6 +40,7 @@ public class StackImplementation<E> implements StackInterface<E> {
             throw new IllegalStateException("Stack is empty");
         }
         E poppedElement = array[top];
+        array[top] = null;
         top--;
         return poppedElement;
     }
