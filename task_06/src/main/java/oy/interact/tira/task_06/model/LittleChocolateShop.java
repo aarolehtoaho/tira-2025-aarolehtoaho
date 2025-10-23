@@ -21,11 +21,10 @@ public class LittleChocolateShop {
         REFRESHING
     }
 
-    // STUDENT: TODO: Modifiable parameter is preparedQueues.
     // Find out what is the optimal total cost of serving the
     // customers; how many queues should be enabled with other
     // parameters kept constant. Must be at least one (1).
-    private int preparedQueues = 1;
+    private int preparedQueues = 6;
 
     // DO NOT change these parameters in your analysis
     private static final long INITIAL_DELAY = 1000;
@@ -206,8 +205,12 @@ public class LittleChocolateShop {
      */
     private void prepareQueues(int count) {
         queues.clear();
-        // STUDENT: TODO: prepare the queues, following the
-        // documentation in the method comments.        
+
+        for (int i = 1; i <= count; i++) {
+            String name = "Queue " + i;
+            QueueInterface<Integer> queue = ArrayQueueFactory.createIntegerQueue();
+            queues.put(name, queue);
+        }
 
         // Then refresh the GUI
         refreshViews(RefreshReason.REFRESHING, null);
@@ -222,10 +225,8 @@ public class LittleChocolateShop {
                 shortestName = entry.getKey();
             }
         }
-        // STUDENTS TODO: get the queue with the shortest name
-        // from the `queues` using get method,
-        // and add the customer's ticket number to the queue.
-        
+
+        queues.get(shortestName).enqueue(ticketNumber);
         
         // No need to touch the code below.
         List<String> list = new ArrayList<>();
@@ -248,9 +249,7 @@ public class LittleChocolateShop {
             int queueToServe = ThreadLocalRandom.current().nextInt(queueNames.length);
             final QueueInterface<Integer> queue = queues.get(queueNames[queueToServe]);
             if (queue != null && queue.size() > 0) {
-                // STUDENTS TODO From the `queue`, dequeue the customer's
-                // ticket number to `servedCustomer` variable.
-                Integer servedCustomer = -1;
+                Integer servedCustomer = queue.dequeue();
 
                 // No need to touch this code below.
                 final String name = (String)queueNames[queueToServe];

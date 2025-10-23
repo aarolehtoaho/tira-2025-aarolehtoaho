@@ -30,7 +30,6 @@ public class QueuePanel extends JPanel implements ShopListener {
     private LittleChocolateShop.RefreshReason reasonForRefresh = LittleChocolateShop.RefreshReason.REFRESHING;
     private List<String> queuesRefreshed = null;
 
-    // TODO: STUDENT:
     // - to compare manually, keep measureAndCompare as false
     // - to compare automatically using 1...8 queues, set 
     //   measureAndCompare to true. Then you won't see printouts
