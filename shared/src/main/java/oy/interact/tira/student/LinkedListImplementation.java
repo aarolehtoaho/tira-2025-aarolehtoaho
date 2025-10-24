@@ -29,9 +29,7 @@ public class LinkedListImplementation<E> implements LinkedListInterface<E> {
                 tail.previous = head;
                 break;
             default:
-                newNode.next = head;
-                head.previous = newNode;
-                head = newNode;
+                newNode.link(null, head);
         }
         size++;
     }
@@ -49,9 +47,7 @@ public class LinkedListImplementation<E> implements LinkedListInterface<E> {
                 tail.previous = head;
                 break;
             default:
-                newNode.previous = tail;
-                tail.next = newNode;
-                tail = newNode;
+                newNode.link(tail, null);
         }
         size++;
     }
@@ -68,7 +64,6 @@ public class LinkedListImplementation<E> implements LinkedListInterface<E> {
             return;
         }
 
-        Node<E> newNode = new Node<>(element);
         Node<E> currentNode;
         int middleIndex = (size - 1) / 2;
         if (index <= middleIndex) {
@@ -86,10 +81,9 @@ public class LinkedListImplementation<E> implements LinkedListInterface<E> {
                 currentIndex--;
             }
         }
-        newNode.previous = currentNode.previous;
-        newNode.next = currentNode;
-        currentNode.previous = newNode;
-        newNode.previous.next = newNode;  
+
+        Node<E> newNode = new Node<>(element);
+        newNode.link(currentNode.previous, currentNode);
 
         size++;
     }
@@ -161,7 +155,7 @@ public class LinkedListImplementation<E> implements LinkedListInterface<E> {
         return "toString() not implemented";
     }
     
-    private class Node<T> {
+    private static class Node<T> {
         T element;
         Node<T> previous = null;
         Node<T> next = null;
@@ -169,6 +163,16 @@ public class LinkedListImplementation<E> implements LinkedListInterface<E> {
         public Node(T element) {
             this.element = element;
         }
-        private Node() {}
+
+        public void link(Node<T> leftNode, Node<T> rightNode) {
+            if (rightNode != null) {
+                rightNode.previous = this;
+            }
+            if (leftNode != null) {
+                leftNode.next = this;
+            }            
+            this.previous = leftNode;
+            this.next = rightNode;
+        }
     }
 }
