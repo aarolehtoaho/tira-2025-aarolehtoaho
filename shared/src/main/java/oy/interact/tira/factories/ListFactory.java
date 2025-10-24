@@ -1,6 +1,8 @@
 package oy.interact.tira.factories;
 
 import java.awt.Point;
+
+import oy.interact.tira.student.LinkedListImplementation;
 import oy.interact.tira.util.Car;
 import oy.interact.tira.util.LinkedListInterface;
 
@@ -9,7 +11,7 @@ import oy.interact.tira.util.LinkedListInterface;
  * 
  * @author Antti Juustila
  */
-public class ListFactory {
+public final class ListFactory {
 
    private ListFactory() {
       // Empty
@@ -20,20 +22,15 @@ public class ListFactory {
     * @return The list object.
     */
    public static LinkedListInterface<String> createStringLinkedList() {
-      // - Instantiates your list implementation, 
-      // - and return the linked list object to the caller.
-      return null;
-      // return new LinkedListImplementation<>();
+      return new LinkedListImplementation<>();
    }
 
    public static LinkedListInterface<Car> createCarLinkedList() {
-      return null;
-      // return new LinkedListImplementation<>();
+      return new LinkedListImplementation<>();
    }
 
    public static LinkedListInterface<Point> createPointLinkedList() {
-      return null;
-      // return new LinkedListImplementation<>();
+      return new LinkedListImplementation<>();
    }
 
 }

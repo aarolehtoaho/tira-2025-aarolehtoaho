@@ -30,6 +30,7 @@ public class LinkedListImplementation<E> implements LinkedListInterface<E> {
                 break;
             default:
                 newNode.link(null, head);
+                head = newNode;
         }
         size++;
     }
@@ -48,6 +49,7 @@ public class LinkedListImplementation<E> implements LinkedListInterface<E> {
                 break;
             default:
                 newNode.link(tail, null);
+                tail = newNode;
         }
         size++;
     }
@@ -96,7 +98,7 @@ public class LinkedListImplementation<E> implements LinkedListInterface<E> {
         Node<E> currentNode = head;
         int index = 0;
         while (currentNode != null) {
-            if (currentNode.element.equals(element)) {
+            if (currentNode.sameElement(element)) {
                 return index;
             }
             currentNode = currentNode.next;
@@ -157,7 +159,7 @@ public class LinkedListImplementation<E> implements LinkedListInterface<E> {
 
         Node<E> currentNode = head;
         while (currentNode != null) {
-            if (currentNode.element.equals(element)) {
+            if (currentNode.sameElement(element)) {
                 if (currentNode.previous == null) {
                     head = currentNode.next;
                 }
@@ -313,6 +315,12 @@ public class LinkedListImplementation<E> implements LinkedListInterface<E> {
             }
             leftNode.next = rightNode;
             rightNode.previous = leftNode;
+        }
+        public boolean sameElement(T other) {
+            if (this.element == null) {
+                return other == null;
+            }
+            return this.element.equals(other);
         }
     }
 }
