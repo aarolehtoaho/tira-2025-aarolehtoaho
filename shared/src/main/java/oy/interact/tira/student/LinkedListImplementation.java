@@ -89,18 +89,48 @@ public class LinkedListImplementation<E> implements LinkedListInterface<E> {
     }
     @Override
     public E getFirst() throws NoSuchElementException {
-        // TODO
-        return null;
+        if (head == null) {
+            throw new NoSuchElementException("List is empty");
+        }
+        return head.element;
     }
     @Override
     public E getLast() throws NoSuchElementException {
-        // TODO
-        return null;
+        if (tail == null) {
+            throw new NoSuchElementException("List is empty");
+        }
+        return tail.element;
     }
     @Override
     public E get(int index) throws IndexOutOfBoundsException {
-        // TODO
-        return null;
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Invalid index " + index + " for list size " + size);
+        }
+        if (index == 0) {
+            return getFirst();
+        }
+        if (index == size - 1) {
+            return getLast();
+        }
+
+        Node<E> currentNode;
+        int middleIndex = (size - 1) / 2;
+        if (index <= middleIndex) {
+            int currentIndex = 0;
+            currentNode = head;
+            while (currentIndex < index) {
+                currentNode = currentNode.next;
+                currentIndex++;
+            }
+        } else {
+            int currentIndex = size - 1;
+            currentNode = tail;
+            while (currentIndex > index) {
+                currentNode = currentNode.previous;
+                currentIndex--;
+            }
+        }
+        return currentNode.element;
     }
     @Override
     public int indexOf(E element) {
