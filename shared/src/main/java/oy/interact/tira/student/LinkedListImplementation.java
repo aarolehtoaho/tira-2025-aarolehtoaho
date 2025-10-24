@@ -106,58 +106,107 @@ public class LinkedListImplementation<E> implements LinkedListInterface<E> {
         if (index < 0 || index >= size) {
             throw new IndexOutOfBoundsException("Invalid index " + index + " for list size " + size);
         }
-        if (index == 0) {
-            return getFirst();
-        }
-        if (index == size - 1) {
-            return getLast();
-        }
-
-        Node<E> currentNode;
-        int middleIndex = (size - 1) / 2;
-        if (index <= middleIndex) {
-            int currentIndex = 0;
-            currentNode = head;
-            while (currentIndex < index) {
-                currentNode = currentNode.next;
-                currentIndex++;
-            }
-        } else {
-            int currentIndex = size - 1;
-            currentNode = tail;
-            while (currentIndex > index) {
-                currentNode = currentNode.previous;
-                currentIndex--;
-            }
-        }
-        return currentNode.element;
+        return getNode(index).element;
     }
     @Override
     public int indexOf(E element) {
-        // TODO
-        return 0;
+        Node<E> currentNode = head;
+        int index = 0;
+        while (currentNode != null) {
+            if (currentNode.element.equals(element)) {
+                return index;
+            }
+            currentNode = currentNode.next;
+            index++;
+        }
+        return -1;
     }
     @Override
     public E removeFirst() throws NoSuchElementException {
-        // TODO
-        return null;
+        E removedElement = null;
+        if (head != null) {
+            removedElement = head.element;
+        }
+
+        switch(size) {
+            case 0:
+                throw new NoSuchElementException("List is empty");
+            case 1:
+                head = null;
+                tail = null;
+                break;
+            default:
+                Node<E> newHead = head.next;
+                head.unlink();
+                head = newHead;
+        }
+        size--;
+        return removedElement;
     }
 
     @Override
     public E removeLast() throws NoSuchElementException {
-        // TODO
-        return null;
+        E removedElement = null;
+        if (tail != null) {
+            removedElement = tail.element;
+        }
+
+        switch(size) {
+            case 0:
+                throw new NoSuchElementException("List is empty");
+            case 1:
+                head = null;
+                tail = null;
+                break;
+            default:
+                Node<E> newTail = tail.previous;
+                tail.unlink();
+                tail = newTail;
+        }
+        size--;
+        return removedElement;
     }
     @Override
     public boolean remove(E element) {
-        // TODO
+        if (head == null) {
+            throw new NoSuchElementException("List is empty");
+        }
+
+        Node<E> currentNode = head;
+        while (currentNode != null) {
+            if (currentNode.element.equals(element)) {
+                if (currentNode.previous == null) {
+                    head = currentNode.next;
+                }
+                if (currentNode.next == null) {
+                    tail = currentNode.previous;
+                }
+                currentNode.unlink();
+                size--;
+                return true;
+            }
+            currentNode = currentNode.next;
+        }
         return false;
     }
 
     @Override
     public E remove(int index) {
-        // TODO
-        return null;
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Invalid index " + index + " for size " + size);
+        }
+        if (index == 0) {
+            return removeFirst();
+        }
+        if (index == size - 1) {
+            return removeLast();
+        }
+
+        Node<E> nodeToRemove = getNode(index);
+        E element = nodeToRemove.element;
+        nodeToRemove.unlink();
+        size--;
+        return element;
     }
     @Override
     public int size() {
@@ -185,6 +234,36 @@ public class LinkedListImplementation<E> implements LinkedListInterface<E> {
         return "toString() not implemented";
     }
     
+    private Node<E> getNode(int index) throws IndexOutOfBoundsException {
+        if (index < 0 || index >= size) {
+            throw new IndexOutOfBoundsException("Invalid index");
+        }
+        if (index == 0) {
+            return head;
+        }
+        if (index == size - 1) {
+            return tail;
+        }
+
+        Node<E> currentNode;
+        int middleIndex = (size - 1) / 2;
+        if (index <= middleIndex) {
+            int currentIndex = 0;
+            currentNode = head;
+            while (currentIndex < index) {
+                currentNode = currentNode.next;
+                currentIndex++;
+            }
+        } else {
+            int currentIndex = size - 1;
+            currentNode = tail;
+            while (currentIndex > index) {
+                currentNode = currentNode.previous;
+                currentIndex--;
+            }
+        }
+        return currentNode;
+    }
     private static class Node<T> {
         T element;
         Node<T> previous = null;
@@ -203,6 +282,23 @@ public class LinkedListImplementation<E> implements LinkedListInterface<E> {
             }            
             this.previous = leftNode;
             this.next = rightNode;
+        }
+        public void unlink() throws IllegalStateException {
+            Node<T> leftNode = this.previous;
+            Node<T> rightNode = this.next;
+            if (leftNode == null && rightNode == null) {
+                throw new IllegalStateException("List has only 1 node");
+            }
+            if (leftNode == null && rightNode != null) {
+                rightNode.previous = null;
+                return;
+            }
+            if (leftNode != null && rightNode == null) {
+                leftNode.next = null;
+                return;
+            }
+            leftNode.next = rightNode;
+            rightNode.previous = leftNode;
         }
     }
 }
