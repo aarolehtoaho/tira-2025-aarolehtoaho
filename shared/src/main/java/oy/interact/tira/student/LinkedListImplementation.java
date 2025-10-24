@@ -64,26 +64,9 @@ public class LinkedListImplementation<E> implements LinkedListInterface<E> {
             return;
         }
 
-        Node<E> currentNode;
-        int middleIndex = (size - 1) / 2;
-        if (index <= middleIndex) {
-            int currentIndex = 0;
-            currentNode = head;
-            while (currentIndex < index) {
-                currentNode = currentNode.next;
-                currentIndex++;
-            }
-        } else {
-            int currentIndex = size - 1;
-            currentNode = tail;
-            while (currentIndex > index) {
-                currentNode = currentNode.previous;
-                currentIndex--;
-            }
-        }
-
+        Node<E> targetNode = getNode(index);
         Node<E> newNode = new Node<>(element);
-        newNode.link(currentNode.previous, currentNode);
+        newNode.link(targetNode.previous, targetNode);
 
         size++;
     }
@@ -210,28 +193,59 @@ public class LinkedListImplementation<E> implements LinkedListInterface<E> {
     }
     @Override
     public int size() {
-        // TODO
-        return 0;
+        return size;
     }    
     @Override
     public void clear() {
-        // TODO
-        
+        this.size = 0;        
+        this.head = null;
+        this.tail = null;
     }
     @Override
     public void reverse() {
-        // TODO
-        
+        if (size <= 1) {
+            return;
+        }
+        Node<E> currentNode = head;
+        Node<E> nextNode = currentNode.next;
+        while (true) {
+            currentNode.next = currentNode.previous;
+            currentNode.previous = nextNode;
+
+            if (nextNode == null) {
+                break;
+            }
+            currentNode = nextNode;
+            nextNode = nextNode.next;
+        }
+        tail = head;
+        head = currentNode;
     }
     @Override
     public void reversedTo(LinkedListInterface<E> target) {
-        // TODO
-        
+        target.clear();
+        Node<E> currentNode = head;
+        while (currentNode != null) {
+            target.addFirst(currentNode.element);
+            currentNode = currentNode.next;
+        }
     }
     @Override
     public String toString() {
-        // TODO
-        return "toString() not implemented";
+        StringBuilder result = new StringBuilder();
+
+        result.append('[');
+        Node<E> currentNode = head;
+        while (currentNode != null) {
+            result.append(currentNode.element);
+            currentNode = currentNode.next;
+            if (currentNode != null) {
+                result.append(", ");
+            }
+        }
+        result.append(']');
+
+        return result.toString();
     }
     
     private Node<E> getNode(int index) throws IndexOutOfBoundsException {
