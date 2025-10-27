@@ -61,17 +61,20 @@ public class WormGamePanel extends JPanel implements KeyListener {
 		repaint();
 	}
 
-	// STUDENT TODO: initialize your linked list implementation with one Point
+	// initialize your linked list implementation with one Point
 	// being the head of the snake, in the center of the game view.
 	// Use GameViewConstants.GAME_WIDTH and GameViewConstants.GAME_HEIGHT to 
 	// calculate the center coordinate.
 	LinkedListInterface<Point> initializeSnake() {
 		// 1. create the linkedlink implementation as the snake, using ListFactory.createPointLinkedList().
+		LinkedListInterface<Point> snakeLinkedList = ListFactory.createPointLinkedList();
 		// 2. add one Point to the linked list, point at the center of the game view
 		//  - use constants of GameViewConstants to calculate the middle point in Points of the game view.
+		Point center = new Point(GameViewConstants.GAME_WIDTH / 2, GameViewConstants.GAME_HEIGHT / 2);
 		// 3. add the point as the head of the snake
+		snakeLinkedList.addFirst(center);
 		// 4. return the snake
-		return null;
+		return snakeLinkedList;
 	}
 
 	@Override
@@ -88,15 +91,14 @@ public class WormGamePanel extends JPanel implements KeyListener {
 		// Draw Snake
 		g.setColor(SNAKE_COLOR);
 
-		/// STUDENT TODO: In the code below, get each snake segment (Point)
+		/// In the code below, get each snake segment (Point)
 		/// from the linked list and draw the Point
 		/// as a filled rectangle to the view.
 
-		// STUDENT TODO: Get the size of the snake
-		int snakeSize = 0;
+		int snakeSize = this.snake.size();
 		for (int pieceNumber = 0; pieceNumber < snakeSize; pieceNumber++) {
-			// STUDENT TODO: Get the snake point using pieceNumber as index to linked list
-			final Point snakePiece = new Point(5, 5); 
+			// Get the snake point using pieceNumber as index to linked list
+			final Point snakePiece = this.snake.get(pieceNumber);
 			// Drawing of a Point is ready below.
 			xCoord = snakePiece.x * GameViewConstants.TILE_SIZE;
 			yCoord = snakePiece.y * GameViewConstants.TILE_SIZE;
@@ -106,12 +108,12 @@ public class WormGamePanel extends JPanel implements KeyListener {
 	}
 
 
-	// STUDENT TODO: Finish this to make the game work.
+	// Finish this to make the game work.
 	// Follow the comments in the code.
 	// The method is called by the timer, periodically.
 	private void tick() {
-		// STUDENT TODO: Get the head of the snake (first element in linked list)
-		final Point currentHead = null;
+		// Get the head of the snake (first element in linked list)
+		final Point currentHead = this.snake.getFirst();
 		if (currentHead == null) { return; }
 		Point newHead = null;
 		switch (currentDirection) {
@@ -131,19 +133,19 @@ public class WormGamePanel extends JPanel implements KeyListener {
 				assert(newHead != null);
 				break;
 		}
-		// TODO: Add the newHead as the new first element in the linked list
+		// Add the newHead as the new first element in the linked list
 		// This moves the snake ahead in the game.
-		
+		this.snake.addFirst(newHead);
 
 		// If head collides with food, snake eats it...
 		if (currentHead.equals(food)) {
 			// place a new food item on the game view
 			placeFood();
 		} else {
-			// STUDENT TODO: snake didn't get anything to eat, so it does no
+			// Snake didn't get anything to eat, so it does no
 			// grow. Therefore, remove the tail (last element) so that the snake does
 			// not grow.
-
+			this.snake.removeLast();
 		}
 		repaint();	
 		scheduleTimer();
