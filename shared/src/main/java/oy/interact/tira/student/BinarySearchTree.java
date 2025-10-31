@@ -6,9 +6,10 @@ import oy.interact.tira.util.Tree;
 
 public class BinarySearchTree<K extends Comparable<K>, V> implements Tree<K, V> {
 
+	private Node root;
+
 	int size;
 	int maxDepth = 0;
-	int depthSum = 0;
 
 	public BinarySearchTree() {
 		// STUDENT TODO finish the implementation of this method
@@ -17,7 +18,17 @@ public class BinarySearchTree<K extends Comparable<K>, V> implements Tree<K, V> 
 
 	@Override
 	public V add(K key, V value) throws OutOfMemoryError, IllegalArgumentException {
-		// STUDENT TODO finish the implementation of this method
+		if (key == null || value == null) {
+			throw new IllegalArgumentException("Key and value must not be null");
+		}
+		if (root == null) {
+			root= new Node<>(key, value);
+			return null;
+		}
+
+		Node currentNode = root;
+
+
 		return null;
 	}
 
@@ -78,4 +89,15 @@ public class BinarySearchTree<K extends Comparable<K>, V> implements Tree<K, V> 
 		}
 	}
 
+	private class Node<Key extends Comparable<K>, Value>  {
+		Key key;
+		Value value;
+		Node<Key, Value> leftChild = null;
+		Node<Key, Value> rightChild = null;
+
+		public Node(Key key, Value value) {
+			this.key = key;
+			this.value = value;
+		}
+	}
 }
