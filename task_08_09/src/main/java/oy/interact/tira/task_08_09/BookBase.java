@@ -101,30 +101,48 @@ public abstract class BookBase {
         // currentIndex is the index where the currently read char was put into wordCharsArray
         int currentIndex = 0;
         while ((character = reader.read()) != -1) {
-            // STUDENT: TODO implement this loop by building a word from the characters
+            // implement this loop by building a word from the characters
             // as specified in the instructions and comments, calling insert(word) when a
             // word is ready. insert is an abstract method so your subclasses
             // (BST and Hashtable based) will handle the word.
 
             // If the character is a letter, then add it to the array...
+            if (Character.isLetter(character)) {
+                wordCharsArray[currentIndex++] = character;
+            } else {
             // ...otherwise a word break was met, so handle the word just read.
                 // If a word was actually read, then create a string out of the codepoints,
-                // normalizing the word to lowercase.
+                // normalizing the word to lowercase.        
+                final String word = new String(wordCharsArray, 0, currentIndex).toLowerCase(Locale.ROOT);
                 // Reset the word chars array counter for the next word read.
+                currentIndex = 0;
                 // Filter out too short words or words in filter list (do not insert them)
+                if (word.length() <= 1 && filter.shouldFilter(word)) {
+                    ignoredWordsTotal++;
+                    continue;
+                }     
                 // Inserting only a non-filtered word into the data structure.
+                insert(word);
+                totalWordCount++;
+            }
         }
 
-        // STUDENT TODO: Must check the last word in the file too here!
+        // Must check the last word in the file too here!
         // There may be chars in the array, not yet handled in the loop, 
         // when filereder read() returns -1 to indicate EOF.
-
-        // REMEMBER to keep track of total and ignored word counts in the loop!
+        final String lastWord = new String(wordCharsArray, 0, currentIndex).toLowerCase(Locale.ROOT);
+        if (lastWord.length() <= 1 && filter.shouldFilter(lastWord)) {
+            ignoredWordsTotal++;
+        } else {
+            insert(lastWord);
+            totalWordCount++;
+        } 
 
         // Close the file reader.
         reader.close();
     }
 
+    @SuppressWarnings("unchecked")
     public void report() {
         if (uniqueWordCount() == 0) {
             System.out.println("*** No words to report! ***");
@@ -133,17 +151,37 @@ public abstract class BookBase {
         System.out.println("Listing words from a file: " + bookFile);
         System.out.println("Ignoring words from a file: " + wordsToIgnoreFile);
         System.out.println("Sorting the results...");
-        // STUDENTS TODO:
+
         // First get the array from concrete implementation by calling getAllWordCounts,
+        Pair<String, Integer>[] wordCounts = getAllWordCounts();
         // and then sort words to descending order by word count. If words have
         // equal count, then compare by the word in ascending (alphabetical order)
+        Comparator<Pair<String, Integer>> comparator = new Comparator<>() {
+            @Override
+            public int compare(Pair<String, Integer> word1, Pair<String, Integer> word2) {
+                int countDifference = word2.getValue().compareTo(word1.getValue());
+                if (countDifference != 0) {
+                    return countDifference;
+                }
+                return word2.getKey().compareTo(word1.getKey());
+            }
+        };
+        FastSort.sort(wordCounts, comparator);
 
         System.out.println("...sorted.");
-        // STUDENTS TODO
+
         // calculate the size for the results (<= TOP_WORD_COUNT),
+        int results = totalWordCount;
+        if (results > TOP_WORD_COUNT) {
+            results = TOP_WORD_COUNT;
+        }
         // allocate a new array for the results to member variable topWords (!)
         // and print out the results. Results must be in topWords member variable since
         // they are used later after report() has finished (see Methods for tests below).
+        topWords = new Pair[results];
+        for (Pair<String, Integer> word: topWords) {
+            System.out.println(word.getKey());
+        }
 
         System.out.format("Using implementation: %s%n", getImplementationName());
         System.out.println("Count of words in total: " + totalWordCount);
