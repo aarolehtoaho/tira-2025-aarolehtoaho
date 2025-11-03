@@ -92,16 +92,21 @@ public class BinarySearchTree<K extends Comparable<K>, V> implements Tree<K, V> 
 	@Override
 	@SuppressWarnings("unchecked")
 	public Pair<K, V>[] toArray() throws OutOfMemoryError {
-		if (root == null) {
-			Pair<K,V>[] emptyArray = new Pair[0];
-			return emptyArray;
+		Pair<K, V>[] array = new Pair[size];
+		int[] addIndex = {0};
+
+		bstInOrder(root, array, addIndex);
+
+		assert addIndex[0] == size - 1 || size == 0;
+		return array;
+	}
+
+	private void bstInOrder(Node<K, V> node, Pair<K, V>[] array, int[] addIndex) {
+		if (node != null) {
+			bstInOrder(node.leftChild, array, addIndex);
+			array[addIndex[0]++] = new Pair<>(node.key, node.value);
+			bstInOrder(node.rightChild, array, addIndex);
 		}
-
-		Pair<K,V>[] array = new Pair[size];
-
-		//TODO
-
-		return null;
 	}
 
 	@Override
