@@ -6,7 +6,7 @@ import oy.interact.tira.util.Tree;
 
 public class BinarySearchTree<K extends Comparable<K>, V> implements Tree<K, V> {
 
-	private Node root;
+	private Node<K, V> root;
 
 	int size;
 	int maxDepth = 0;
@@ -22,43 +22,85 @@ public class BinarySearchTree<K extends Comparable<K>, V> implements Tree<K, V> 
 			throw new IllegalArgumentException("Key and value must not be null");
 		}
 		if (root == null) {
-			root= new Node<>(key, value);
+			root = new Node<>(key, value);
 			return null;
 		}
 
-		Node currentNode = root;
+		Node<K, V> currentNode = root;
 
-
-		return null;
+		while (true) {
+			if (currentNode.key.compareTo(key) == 0) {
+				V oldValue = currentNode.value;
+				currentNode.value = value;
+				return oldValue;
+			}
+			if (currentNode.key.compareTo(key) < 0) {
+				if (currentNode.leftChild != null) {
+					currentNode = currentNode.leftChild;
+					continue;
+				}
+				currentNode.leftChild = new Node<>(key, value);
+				size++;
+				return null;
+			}
+			if (currentNode.key.compareTo(key) > 0) {
+				if (currentNode.rightChild != null) {
+					currentNode = currentNode.rightChild;
+					continue;
+				}
+				currentNode.rightChild = new Node<>(key, value);
+				size++;
+				return null;
+			}
+		}
 	}
 
 	@Override
 	public V get(K key) throws IllegalArgumentException {
-		// STUDENT TODO finish the implementation of this method
+		if (key == null) {
+			throw new IllegalArgumentException("Key is null");
+		}
+
+		Node<K, V> currentNode = root;
+
+		while (currentNode != null) {
+			if (currentNode.key.compareTo(key) == 0) {
+				return currentNode.value;
+			}
+			currentNode = currentNode.key.compareTo(key) < 0 ? currentNode.leftChild 
+															 : currentNode.rightChild;
+		}
 		return null;
 	}
 
 	@Override
 	public int size() {
-		// STUDENT TODO finish the implementation of this method
-		return 0;
+		return size;
 	}
 
 	@Override
 	public void clear() {
-		// STUDENT TODO finish the implementation of this method
+		root = null;
+		size = 0;
 	}
 
 	@Override
 	public boolean isEmpty() {
-		// STUDENT TODO finish the implementation of this method
-		return false;
+		return root == null;
 	}
 
 	@Override
 	@SuppressWarnings("unchecked")
 	public Pair<K, V>[] toArray() throws OutOfMemoryError {
-		// STUDENT TODO finish the implementation of this method
+		if (root == null) {
+			Pair<K,V>[] emptyArray = new Pair[0];
+			return emptyArray;
+		}
+
+		Pair<K,V>[] array = new Pair[size];
+
+		//TODO
+
 		return null;
 	}
 
