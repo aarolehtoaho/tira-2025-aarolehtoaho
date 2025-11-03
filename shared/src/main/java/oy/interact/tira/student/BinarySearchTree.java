@@ -9,11 +9,11 @@ public class BinarySearchTree<K extends Comparable<K>, V> implements Tree<K, V> 
 	private Node<K, V> root;
 
 	int size;
-	int maxDepth = 0;
+	int maxDepth;
 
 	public BinarySearchTree() {
-		// STUDENT TODO finish the implementation of this method
 		size = 0;
+		maxDepth = 0;
 	}
 
 	@Override
@@ -27,6 +27,7 @@ public class BinarySearchTree<K extends Comparable<K>, V> implements Tree<K, V> 
 		}
 
 		Node<K, V> currentNode = root;
+		int currentDepth = 0;
 
 		while (true) {
 			if (currentNode.key.compareTo(key) == 0) {
@@ -34,6 +35,7 @@ public class BinarySearchTree<K extends Comparable<K>, V> implements Tree<K, V> 
 				currentNode.value = value;
 				return oldValue;
 			}
+			currentDepth++;
 			if (currentNode.key.compareTo(key) < 0) {
 				if (currentNode.leftChild != null) {
 					currentNode = currentNode.leftChild;
@@ -41,6 +43,9 @@ public class BinarySearchTree<K extends Comparable<K>, V> implements Tree<K, V> 
 				}
 				currentNode.leftChild = new Node<>(key, value);
 				size++;
+				if (currentDepth > maxDepth) {
+					maxDepth++;
+				}
 				return null;
 			}
 			if (currentNode.key.compareTo(key) > 0) {
@@ -50,6 +55,9 @@ public class BinarySearchTree<K extends Comparable<K>, V> implements Tree<K, V> 
 				}
 				currentNode.rightChild = new Node<>(key, value);
 				size++;
+				if (currentDepth > maxDepth) {
+					maxDepth++;
+				}
 				return null;
 			}
 		}
@@ -82,6 +90,7 @@ public class BinarySearchTree<K extends Comparable<K>, V> implements Tree<K, V> 
 	public void clear() {
 		root = null;
 		size = 0;
+		maxDepth = 0;
 	}
 
 	@Override
@@ -112,11 +121,21 @@ public class BinarySearchTree<K extends Comparable<K>, V> implements Tree<K, V> 
 	@Override
 	public BSTStats getStats() {
 		BSTStats stats = new BSTStats();
-		// STUDENT TODO finish the implementation of this method
-		stats.minDepth = -1;
-		stats.maxDepth = -1;
-		stats.size = -1;
+
+		stats.minDepth = getMinDepth(root, 0);
+		stats.maxDepth = this.maxDepth;
+		stats.size = size();
+
 		return stats;
+	}
+
+	private int getMinDepth(Node<K, V> node, int depth) {
+		if (node.leftChild == null || node.rightChild == null) {
+			return depth;
+		}
+		int leftDepth = getMinDepth(node.leftChild, depth + 1);
+		int rightDepth = getMinDepth(node.rightChild, depth + 1);
+		return leftDepth < rightDepth ? leftDepth : rightDepth;
 	}
 
 	public class BSTStats implements Tree.Stats {
