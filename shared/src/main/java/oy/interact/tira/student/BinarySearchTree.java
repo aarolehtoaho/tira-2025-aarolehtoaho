@@ -23,6 +23,8 @@ public class BinarySearchTree<K extends Comparable<K>, V> implements Tree<K, V> 
 		}
 		if (root == null) {
 			root = new Node<>(key, value);
+			size++;
+			maxDepth = 1;
 			return null;
 		}
 
@@ -36,7 +38,7 @@ public class BinarySearchTree<K extends Comparable<K>, V> implements Tree<K, V> 
 				return oldValue;
 			}
 			currentDepth++;
-			if (currentNode.key.compareTo(key) < 0) {
+			if (currentNode.key.compareTo(key) > 0) {
 				if (currentNode.leftChild != null) {
 					currentNode = currentNode.leftChild;
 					continue;
@@ -48,7 +50,7 @@ public class BinarySearchTree<K extends Comparable<K>, V> implements Tree<K, V> 
 				}
 				return null;
 			}
-			if (currentNode.key.compareTo(key) > 0) {
+			if (currentNode.key.compareTo(key) < 0) {
 				if (currentNode.rightChild != null) {
 					currentNode = currentNode.rightChild;
 					continue;
@@ -75,7 +77,7 @@ public class BinarySearchTree<K extends Comparable<K>, V> implements Tree<K, V> 
 			if (currentNode.key.compareTo(key) == 0) {
 				return currentNode.value;
 			}
-			currentNode = currentNode.key.compareTo(key) < 0 ? currentNode.leftChild 
+			currentNode = currentNode.key.compareTo(key) > 0 ? currentNode.leftChild 
 															 : currentNode.rightChild;
 		}
 		return null;
@@ -106,7 +108,7 @@ public class BinarySearchTree<K extends Comparable<K>, V> implements Tree<K, V> 
 
 		bstInOrder(root, array, addIndex);
 
-		assert addIndex[0] == size - 1 || size == 0;
+		assert addIndex[0] == size;
 		return array;
 	}
 
