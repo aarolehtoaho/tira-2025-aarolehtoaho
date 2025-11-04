@@ -107,7 +107,7 @@ public abstract class BookBase {
             // (BST and Hashtable based) will handle the word.
 
             // If the character is a letter, then add it to the array...
-            if (Character.isLetter(character)) {
+            if (Character.isLetter(character) && currentIndex < MAX_WORD_LEN) {
                 wordCharsArray[currentIndex++] = character;
             } else {
             // ...otherwise a word break was met, so handle the word just read.
@@ -163,7 +163,7 @@ public abstract class BookBase {
                 if (countDifference != 0) {
                     return countDifference;
                 }
-                return word2.getKey().compareTo(word1.getKey());
+                return word1.getKey().compareTo(word2.getKey());
             }
         };
         FastSort.sort(wordCounts, comparator);
@@ -171,7 +171,7 @@ public abstract class BookBase {
         System.out.println("...sorted.");
 
         // calculate the size for the results (<= TOP_WORD_COUNT),
-        int results = totalWordCount;
+        int results = wordCounts.length;
         if (results > TOP_WORD_COUNT) {
             results = TOP_WORD_COUNT;
         }
