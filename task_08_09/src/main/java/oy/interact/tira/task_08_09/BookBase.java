@@ -117,7 +117,7 @@ public abstract class BookBase {
                 // Reset the word chars array counter for the next word read.
                 currentIndex = 0;
                 // Filter out too short words or words in filter list (do not insert them)
-                if (word.length() <= 1 && filter.shouldFilter(word)) {
+                if (word.length() <= 1 || filter.shouldFilter(word)) {
                     ignoredWordsTotal++;
                     continue;
                 }     
@@ -131,7 +131,7 @@ public abstract class BookBase {
         // There may be chars in the array, not yet handled in the loop, 
         // when filereder read() returns -1 to indicate EOF.
         final String lastWord = new String(wordCharsArray, 0, currentIndex).toLowerCase(Locale.ROOT);
-        if (lastWord.length() <= 1 && filter.shouldFilter(lastWord)) {
+        if (lastWord.length() <= 1 || filter.shouldFilter(lastWord)) {
             ignoredWordsTotal++;
         } else {
             insert(lastWord);
@@ -179,8 +179,10 @@ public abstract class BookBase {
         // and print out the results. Results must be in topWords member variable since
         // they are used later after report() has finished (see Methods for tests below).
         topWords = new Pair[results];
-        for (Pair<String, Integer> word: topWords) {
-            System.out.println(word.getKey());
+        for (int i = 0; i < results; i++) {
+            Pair<String, Integer> word = wordCounts[i];
+            topWords[i] = word;
+            System.out.println(word.getKey() + ": " + word.getValue());
         }
 
         System.out.format("Using implementation: %s%n", getImplementationName());
