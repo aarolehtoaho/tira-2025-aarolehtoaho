@@ -95,8 +95,20 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 	@Override
 	@SuppressWarnings("unchecked")
 	public Pair<K,V> [] toArray() throws OutOfMemoryError {
-		// STUDENT TODO: implement this correctly (O(n))
-		return null;
+		Pair<K, V>[] result = (Pair<K, V>[])new Object[size];
+
+		int resultArrayIndex = 0;
+		int originalArrayIndex = 0;
+		while (originalArrayIndex < capacity()) {
+			if (pairArray[originalArrayIndex] == null) {
+				originalArrayIndex++;
+				continue;
+			}
+			result[resultArrayIndex++] = pairArray[originalArrayIndex++];
+		}
+
+		assert originalArrayIndex == capacity() - 1 && resultArrayIndex == size - 1;
+		return result;
 	}
 
 	@Override
@@ -149,11 +161,9 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 	}
 
 	private int calculateIndex(int hash, int arrayCapacity) {
-		// TODO
-		int index = -1;
-
+		int positiveNarrowedHash = hash & Integer.MAX_VALUE;
+		int index = positiveNarrowedHash % arrayCapacity;
 		assert index > 0 || index < arrayCapacity;
-
 		return index;
 	}
 
@@ -202,7 +212,7 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 	@Override
 	public Stats getStats() {
 		HashTableStats stats = new HashTableStats();
-		// STUDENT TODO: make sure you calculate, collect and maintain these values
+		// Make sure you calculate, collect and maintain these values
 		// in your implementation correctly! Set the values of the 
 		// stats from the hashtable member variables and the stats values you maintain:
 		stats.arrayLength = capacity();
