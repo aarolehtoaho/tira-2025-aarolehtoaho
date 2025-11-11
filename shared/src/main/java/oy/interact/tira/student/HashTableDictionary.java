@@ -46,9 +46,9 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 		}
 
 		int keyHash = key.hashCode();
-		int index = calculateIndex(keyHash);
+		int index = calculateIndex(keyHash, capacity());
 		assert index > 0 || index < capacity();
-		index = probe(index, key);
+		index = probe(pairArray, index, key);
 
 		V oldValue = null;
 		if (pairArray[index] != null) {
@@ -107,7 +107,27 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 	}
 
 	private void reallocate() throws OutOfMemoryError {
-		// O(n)
+        if (capacity() > Integer.MAX_VALUE / 2) {
+            throw new OutOfMemoryError("Hash table has max capacity");
+        }
+
+		int newCapacity = 2 * capacity();
+		@SuppressWarnings("unchecked")
+		Pair<K, V>[] newPairArray = (Pair<K, V>[])new Object[newCapacity];
+
+		for (int oldArrayIndex = 0; oldArrayIndex < capacity(); oldArrayIndex++) {
+			if (pairArray[oldArrayIndex] == null) {
+				continue;
+			}
+			K key = pairArray[oldArrayIndex].getKey();
+			int newHash = key.hashCode();
+			int newArrayIndex = calculateIndex(newHash, newCapacity);
+			newArrayIndex = probe(newPairArray, newArrayIndex, key);
+
+			newPairArray[newArrayIndex] = pairArray[oldArrayIndex];
+		}
+
+		this.pairArray = newPairArray;
 	}
 
 	private void clearCounters() {
@@ -116,19 +136,29 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 		this.maxProbingSteps = 0;
 	}
 
-	private int calculateIndex(int hash) {
+	private int calculateIndex(int hash, int arrayCapacity) {
 		// TODO
 		return -1;
 	}
 
-	private int probe(int index, K key) {
-		// TODO: update counters here !!
-		while (pairArray[index] != null || !pairArray[index].getKey().equals(key)) {
+	private int probe(Pair<K, V>[] array, int index, K key) {
+		int probeCounter = 0;
+		while (array[index] != null || !array[index].getKey().equals(key)) {
+			probeCounter++;
 			index++;
 			if (index == capacity() - 1) {
 				index = 0;
 			}
 		}
+
+		if (probeCounter > 0) {
+			addCollided++;
+			totalCollisionCount += probeCounter;
+			if (probeCounter > maxProbingSteps) {
+				maxProbingSteps = probeCounter;
+			}
+		}
+
 		return index;
 	}
 
