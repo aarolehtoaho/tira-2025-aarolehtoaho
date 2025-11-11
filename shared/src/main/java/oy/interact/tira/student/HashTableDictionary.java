@@ -46,9 +46,11 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 		}
 
 		int keyHash = key.hashCode();
-		int index = calculateIndex(keyHash, capacity());
-		assert index > 0 || index < capacity();
-		index = probe(pairArray, index, key);
+		int keyIndex = calculateIndex(keyHash, capacity());
+		int index = probe(pairArray, keyIndex, key);
+		if (index != keyIndex) {
+			addCollided++;
+		}
 
 		V oldValue = null;
 		if (pairArray[index] != null) {
@@ -63,8 +65,18 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 
 	@Override
 	public V get(K key) throws IllegalArgumentException {
-		// STUDENT TODO: implement getting from a hashtable correctly (O(1))
-		return null;
+		if (key == null) {
+			throw new IllegalArgumentException("Key is null");
+		}
+
+		int keyHash = key.hashCode();
+		int index = calculateIndex(keyHash, capacity());
+		index = probe(pairArray, index, key);
+
+		if (pairArray[index] == null) {
+			return null;
+		}
+		return pairArray[index].getValue();
 	}
 
 	@Override
@@ -138,7 +150,11 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 
 	private int calculateIndex(int hash, int arrayCapacity) {
 		// TODO
-		return -1;
+		int index = -1;
+
+		assert index > 0 || index < arrayCapacity;
+
+		return index;
 	}
 
 	private int probe(Pair<K, V>[] array, int index, K key) {
@@ -151,12 +167,9 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 			}
 		}
 
-		if (probeCounter > 0) {
-			addCollided++;
-			totalCollisionCount += probeCounter;
-			if (probeCounter > maxProbingSteps) {
-				maxProbingSteps = probeCounter;
-			}
+		totalCollisionCount += probeCounter;
+		if (probeCounter > maxProbingSteps) {
+			maxProbingSteps = probeCounter;
 		}
 
 		return index;
