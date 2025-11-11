@@ -5,6 +5,9 @@ import oy.interact.tira.util.Dictionary;
 
 public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 
+	private static final int INITIAL_CAPACITY = 16;
+	private Pair<K, V>[] pairArray;
+	private int size;
 
 	// STUDENT TODO: remember to clear the counters below in
 	// - clear()
@@ -19,61 +22,66 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 	/** What was the max number of probing steps add had to go through before free slot was found? */
 	private int maxProbingSteps = 0;
 
+	@SuppressWarnings("unchecked")
 	public HashTableDictionary() {
-		// STUDENT TODO: implement initialization of hashtable correctly
-		// DO NOT use too large a size for the default size. Values between 8-32 are ok.
+		this.pairArray = (Pair<K, V>[])new Object[INITIAL_CAPACITY];
+		this.size = 0;
 	}
 
 	@SuppressWarnings("unchecked")
 	public HashTableDictionary(int capacity) {
-		// STUDENT TODO: implement initialization of hashtable correctly
+		this.pairArray = (Pair<K, V>[])new Object[capacity];
+		this.size = 0;
 	}
  
 	@Override
 	public V add(K key, V value) throws OutOfMemoryError, IllegalArgumentException {
-		// STUDENT TODO: implement adding to hashtable correctly
+		// STUDENT TODO: implement adding to hashtable correctly (O(1), O(n) on reallocate)
 		return null;
 	}
 
 	@Override
 	public V get(K key) throws IllegalArgumentException {
-		// STUDENT TODO: implement getting from a hashtable correctly
+		// STUDENT TODO: implement getting from a hashtable correctly (O(1))
 		return null;
 	}
 
 	@Override
 	public int size() {
-		// STUDENT TODO: implement this correctly
-		return 0;
+		return this.size;
 	}
 
+	@SuppressWarnings("unchecked")
 	@Override
 	public void clear() {
-		// STUDENT TODO: implement this correctly
+		this.pairArray = (Pair<K, V>[])new Object[INITIAL_CAPACITY];
+		this.size = 0;
 	}
 
 	@Override
 	@SuppressWarnings("unchecked")
 	public Pair<K,V> [] toArray() throws OutOfMemoryError {
-		// STUDENT TODO: implement this correctly
+		// STUDENT TODO: implement this correctly (O(n))
 		return null;
 	}
 
 	@Override
 	public boolean isEmpty() {
-		// STUDENT TODO: implement this correctly
-		return false;
+		return size == 0;
 	}
 
 	@Override
 	public void compress() throws OutOfMemoryError {
-		// STUDENT TODO: implement this correctly
+		// STUDENT TODO: implement this correctly (O(n))
 	}
 
 	@Override
 	public int capacity() {
-		// STUDENT TODO: implement this correctly
-		return 0;
+		return this.pairArray.length;
+	}
+
+	private double getFillFactor() {
+		return size / (double)pairArray.length;
 	}
 
 	// STUDENT: No need to touch this
@@ -106,9 +114,9 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 		// STUDENT TODO: make sure you calculate, collect and maintain these values
 		// in your implementation correctly! Set the values of the 
 		// stats from the hashtable member variables and the stats values you maintain:
-		stats.arrayLength = -1;
-		stats.size = -1;
-		stats.fillFactor = -1;
+		stats.arrayLength = capacity();
+		stats.size = size;
+		stats.fillFactor = getFillFactor();
 		stats.addCollisions = addCollided;
 		stats.totalCollisions = totalCollisionCount;
 		stats.maxProbingSteps = maxProbingSteps;
