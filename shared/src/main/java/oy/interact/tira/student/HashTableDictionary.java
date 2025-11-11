@@ -5,6 +5,7 @@ import oy.interact.tira.util.Dictionary;
 
 public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 
+	private static final double FILL_FACTOR_LIMIT = 0.6;
 	private static final int INITIAL_CAPACITY = 16;
 	private Pair<K, V>[] pairArray;
 	private int size;
@@ -36,8 +37,28 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
  
 	@Override
 	public V add(K key, V value) throws OutOfMemoryError, IllegalArgumentException {
-		// STUDENT TODO: implement adding to hashtable correctly (O(1), O(n) on reallocate)
-		return null;
+		if (key == null || value == null) {
+			throw new IllegalArgumentException("Invalid arguments");
+		}
+		if (getFillFactor() >= FILL_FACTOR_LIMIT) {
+			clearCounters();
+			reallocate();
+		}
+
+		int keyHash = key.hashCode();
+		int index = calculateIndex(keyHash);
+		assert index > 0 || index < capacity();
+		index = probe(index, key);
+
+		V oldValue = null;
+		if (pairArray[index] != null) {
+			oldValue = pairArray[index].getValue();
+			pairArray[index].setValue(value);
+		} else {
+			pairArray[index] = new Pair<>(key, value);
+		}
+
+		return oldValue;
 	}
 
 	@Override
@@ -56,6 +77,7 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 	public void clear() {
 		this.pairArray = (Pair<K, V>[])new Object[INITIAL_CAPACITY];
 		this.size = 0;
+		clearCounters();
 	}
 
 	@Override
@@ -82,6 +104,32 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 
 	private double getFillFactor() {
 		return size / (double)pairArray.length;
+	}
+
+	private void reallocate() throws OutOfMemoryError {
+		// O(n)
+	}
+
+	private void clearCounters() {
+		this.addCollided = 0;
+		this.totalCollisionCount = 0;
+		this.maxProbingSteps = 0;
+	}
+
+	private int calculateIndex(int hash) {
+		// TODO
+		return -1;
+	}
+
+	private int probe(int index, K key) {
+		// TODO: update counters here !!
+		while (pairArray[index] != null || !pairArray[index].getKey().equals(key)) {
+			index++;
+			if (index == capacity() - 1) {
+				index = 0;
+			}
+		}
+		return index;
 	}
 
 	// STUDENT: No need to touch this
