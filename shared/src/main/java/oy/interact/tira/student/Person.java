@@ -192,8 +192,6 @@ public class Person implements Comparable<Person> {
 		return String.format("%s, %s %s, age: %d", lastName, firstName, middleName, age);
 	}
 
-	// STUDENTS TODO calculate hash for person 
-	// in hashtable task.
 	/**
 	 * Calculates a hash for the Person.
 	 * 
@@ -209,7 +207,19 @@ public class Person implements Comparable<Person> {
 	 */
 	@Override
 	public int hashCode() {
-		return 0;
+		int hash = 7;
+
+		// Increasing hash while letting the value to overflow
+		for (int evenIndex = 0; evenIndex < id.length(); evenIndex += 2) {
+			int charValue = (int)id.charAt(evenIndex);
+			hash *=  charValue * charValue * charValue;
+		}
+		for (int oddIndex = 1; oddIndex < id.length(); oddIndex += 2) {
+			int charValue = (int)id.charAt(oddIndex);
+			hash += charValue * charValue * charValue;
+		}
+
+		return hash;
 	}
 
 }
