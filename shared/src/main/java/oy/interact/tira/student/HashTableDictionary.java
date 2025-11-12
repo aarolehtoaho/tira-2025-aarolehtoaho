@@ -179,25 +179,32 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 	}
 
 	private int calculateIndex(int hash, int arrayCapacity) {
-		int positiveNarrowedHash = hash & Integer.MAX_VALUE;
-		int index = positiveNarrowedHash % arrayCapacity;
-		assert index > 0 || index < arrayCapacity;
-		return index;
+		int positiveHash = hash & Integer.MAX_VALUE;
+		int narrowedIndex = positiveHash % arrayCapacity;
+		assert narrowedIndex >= 0 && narrowedIndex < arrayCapacity;
+		return narrowedIndex;
 	}
 
-	private int probe(Pair<K, V>[] array, int index, K key) {
+	private int probe(Pair<K, V>[] array, int index, K key) throws IllegalArgumentException {
+		if (array == null || key == null) {
+			throw new IllegalArgumentException("Invalid arguments");
+		}
+		if (index < 0 || index >= array.length) {
+			throw new IllegalArgumentException("Index not narrowed properly to array size");
+		}
 		int probeCounter = 0;
 		int probeIndex = index;
 		while (true) {
 			if (array[probeIndex] == null || array[probeIndex].getKey().equals(key)) {
 				break;
 			}
-			if (capacity() < 512) {
+			if (array.length < 512) {
 				probeIndex = (probeIndex + 1) % array.length;
 			} else {
 				int c1 = 1; // Test the values c1 and c2
 				int c2 = 1;
 				probeIndex = (index + c1 * probeCounter + c2 * probeCounter * probeCounter) % array.length;
+				assert probeIndex >= 0;
 			}
 			probeCounter++;
 		}
