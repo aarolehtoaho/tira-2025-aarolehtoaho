@@ -212,11 +212,11 @@ public class Person implements Comparable<Person> {
 		// Increasing hash while letting the value to overflow
 		for (int evenIndex = 0; evenIndex < id.length(); evenIndex += 2) {
 			int charValue = (int)id.charAt(evenIndex);
-			hash *=  charValue * charValue * charValue;
+			hash += hash * hash * charValue * charValue;
 		}
 		for (int oddIndex = 1; oddIndex < id.length(); oddIndex += 2) {
 			int charValue = (int)id.charAt(oddIndex);
-			hash += charValue * charValue * charValue;
+			hash += charValue * charValue * charValue << 3;
 		}
 
 		return hash;
