@@ -57,6 +57,7 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 			pairArray[index].setValue(value);
 		} else {
 			pairArray[index] = new Pair<>(key, value);
+			size++;
 		}
 
 		return oldValue;
@@ -118,7 +119,7 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 	@Override
 	public void compress() throws OutOfMemoryError {
 		clearCounters();
-		int newCapacity = (int)(size / FILL_FACTOR_LIMIT);
+		int newCapacity = (int)(size / (double)FILL_FACTOR_LIMIT);
 		@SuppressWarnings("unchecked")
 		Pair<K, V>[] newPairArray = (Pair<K, V>[])new Pair[newCapacity];
 
@@ -189,12 +190,15 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 		//	quadraticProbe(array, index, key);
 		//}
 		int probeCounter = 0;
-		while (array[index] != null || !array[index].getKey().equals(key)) {
-			probeCounter++;
-			index++;
-			if (index == capacity() - 1) {
+		while (true) {
+			if (index == capacity()) {
 				index = 0;
 			}
+			if (array[index] == null || array[index].getKey().equals(key)) {
+				break;
+			}
+			index++;
+			probeCounter++;
 		}
 
 		totalCollisionCount += probeCounter;
