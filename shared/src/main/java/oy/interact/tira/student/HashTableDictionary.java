@@ -107,7 +107,7 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 			result[resultArrayIndex++] = pairArray[originalArrayIndex++];
 		}
 
-		assert originalArrayIndex == capacity() - 1 && resultArrayIndex == size - 1;
+		assert resultArrayIndex == size;
 		return result;
 	}
 
@@ -191,7 +191,7 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 		//}
 		int probeCounter = 0;
 		while (true) {
-			if (index == capacity()) {
+			if (index == array.length) {
 				index = 0;
 			}
 			if (array[index] == null || array[index].getKey().equals(key)) {
