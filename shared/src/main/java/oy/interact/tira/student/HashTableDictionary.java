@@ -203,7 +203,8 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 			} else {
 				int c1 = 1; // Test the values c1 and c2
 				int c2 = 1;
-				probeIndex = (index + c1 * probeCounter + c2 * probeCounter * probeCounter) % array.length;
+				int preventIndexOverFlow = (index + c1 * probeCounter + c2 * probeCounter * probeCounter) & Integer.MAX_VALUE;
+				probeIndex = preventIndexOverFlow % array.length;
 				assert probeIndex >= 0;
 			}
 			probeCounter++;
