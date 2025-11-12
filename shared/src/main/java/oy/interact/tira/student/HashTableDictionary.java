@@ -25,13 +25,13 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 
 	@SuppressWarnings("unchecked")
 	public HashTableDictionary() {
-		this.pairArray = (Pair<K, V>[])new Object[INITIAL_CAPACITY];
+		this.pairArray = (Pair<K, V>[])new Pair[INITIAL_CAPACITY];
 		this.size = 0;
 	}
 
 	@SuppressWarnings("unchecked")
 	public HashTableDictionary(int capacity) {
-		this.pairArray = (Pair<K, V>[])new Object[capacity];
+		this.pairArray = (Pair<K, V>[])new Pair[capacity];
 		this.size = 0;
 	}
  
@@ -41,7 +41,6 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 			throw new IllegalArgumentException("Invalid arguments");
 		}
 		if (getFillFactor() >= FILL_FACTOR_LIMIT) {
-			clearCounters();
 			reallocate();
 		}
 
@@ -87,15 +86,15 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 	@SuppressWarnings("unchecked")
 	@Override
 	public void clear() {
-		this.pairArray = (Pair<K, V>[])new Object[INITIAL_CAPACITY];
+		this.pairArray = (Pair<K, V>[])new Pair[INITIAL_CAPACITY];
 		this.size = 0;
 		clearCounters();
 	}
 
 	@Override
-	@SuppressWarnings("unchecked")
 	public Pair<K,V> [] toArray() throws OutOfMemoryError {
-		Pair<K, V>[] result = (Pair<K, V>[])new Object[size];
+		@SuppressWarnings("unchecked")
+		Pair<K, V>[] result = (Pair<K, V>[])new Pair[size];
 
 		int resultArrayIndex = 0;
 		int originalArrayIndex = 0;
@@ -118,7 +117,24 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 
 	@Override
 	public void compress() throws OutOfMemoryError {
-		// STUDENT TODO: implement this correctly (O(n))
+		clearCounters();
+		int newCapacity = (int)(size / FILL_FACTOR_LIMIT);
+		@SuppressWarnings("unchecked")
+		Pair<K, V>[] newPairArray = (Pair<K, V>[])new Pair[newCapacity];
+
+		for (int oldArrayIndex = 0; oldArrayIndex < capacity(); oldArrayIndex++) {
+			if (pairArray[oldArrayIndex] == null) {
+				continue;
+			}
+			K key = pairArray[oldArrayIndex].getKey();
+			int newHash = key.hashCode();
+			int newArrayIndex = calculateIndex(newHash, newCapacity);
+			newArrayIndex = probe(newPairArray, newArrayIndex, key);
+
+			newPairArray[newArrayIndex] = pairArray[oldArrayIndex];
+		}
+
+		this.pairArray = newPairArray;
 	}
 
 	@Override
@@ -134,10 +150,11 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
         if (capacity() > Integer.MAX_VALUE / 2) {
             throw new OutOfMemoryError("Hash table has max capacity");
         }
+		clearCounters();
 
 		int newCapacity = 2 * capacity();
 		@SuppressWarnings("unchecked")
-		Pair<K, V>[] newPairArray = (Pair<K, V>[])new Object[newCapacity];
+		Pair<K, V>[] newPairArray = (Pair<K, V>[])new Pair[newCapacity];
 
 		for (int oldArrayIndex = 0; oldArrayIndex < capacity(); oldArrayIndex++) {
 			if (pairArray[oldArrayIndex] == null) {
@@ -168,6 +185,9 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 	}
 
 	private int probe(Pair<K, V>[] array, int index, K key) {
+		//if (capacity() >= 512) { TODO
+		//	quadraticProbe(array, index, key);
+		//}
 		int probeCounter = 0;
 		while (array[index] != null || !array[index].getKey().equals(key)) {
 			probeCounter++;
