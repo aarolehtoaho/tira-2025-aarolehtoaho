@@ -10,7 +10,7 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 	private Pair<K, V>[] pairArray;
 	private int size;
 
-	// STUDENT TODO: remember to clear the counters below in
+	// remember to clear the counters below in
 	// - clear()
 	// - just before reallocation happens
 	// - maintain the values when adding to the hash table!
@@ -201,10 +201,11 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 			if (array.length < 512) {
 				probeIndex = (probeIndex + 1) % array.length;
 			} else {
-				int c1 = 1; // Test the values c1 and c2
+				int c1 = 1;
 				int c2 = 1;
-				int preventIndexOverFlow = (index + c1 * probeCounter + c2 * probeCounter * probeCounter) & Integer.MAX_VALUE;
-				probeIndex = preventIndexOverFlow % array.length;
+				probeIndex = index + c1 * probeCounter + c2 * probeCounter * probeCounter + 1;
+				probeIndex = probeIndex & Integer.MAX_VALUE;
+				probeIndex = probeIndex % array.length;
 				assert probeIndex >= 0;
 			}
 			probeCounter++;
