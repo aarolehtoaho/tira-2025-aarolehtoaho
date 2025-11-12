@@ -186,18 +186,19 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 	}
 
 	private int probe(Pair<K, V>[] array, int index, K key) {
-		//if (capacity() >= 512) { TODO
-		//	quadraticProbe(array, index, key);
-		//}
 		int probeCounter = 0;
+		int probeIndex = index;
 		while (true) {
-			if (index == array.length) {
-				index = 0;
-			}
-			if (array[index] == null || array[index].getKey().equals(key)) {
+			if (array[probeIndex] == null || array[probeIndex].getKey().equals(key)) {
 				break;
 			}
-			index++;
+			if (capacity() < 512) {
+				probeIndex = (probeIndex + 1) % array.length;
+			} else {
+				int c1 = 1; // Test the values c1 and c2
+				int c2 = 1;
+				probeIndex = (index + c1 * probeCounter + c2 * probeCounter * probeCounter) % array.length;
+			}
 			probeCounter++;
 		}
 
@@ -206,7 +207,7 @@ public class HashTableDictionary<K, V> implements Dictionary<K,V> {
 			maxProbingSteps = probeCounter;
 		}
 
-		return index;
+		return probeIndex;
 	}
 
 	// STUDENT: No need to touch this
