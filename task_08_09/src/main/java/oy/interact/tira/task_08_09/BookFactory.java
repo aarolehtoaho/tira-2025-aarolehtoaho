@@ -13,7 +13,7 @@ public final class BookFactory {
     }
 
     /*
-     * STUDENT TODO: You must implement these method so that it returns an instance of 
+     * You must implement these method so that it returns an instance of 
      * your concrete class implementing the BookBase abstract class.
      * @return Your subclass implementations of the BookBase.
      */
@@ -23,8 +23,7 @@ public final class BookFactory {
     }
 
     public static BookBase createHashTableBook() {
-        return null;
-        // return new HashTableBookImplementation();
+        return new HashTableBookImplementation();
     }
 
     public static BookBase createBadBook() {
