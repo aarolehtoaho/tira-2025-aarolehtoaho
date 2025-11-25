@@ -59,15 +59,14 @@ public class Graph<T> {
     */
    public Graph(GraphPathListener<T> listener) {
       this.listener = listener;
-      // STUDENT TODO: remove throw and initialize the edge list for the graph
-      throw new NotYetImplementedException("Graph not yet implemented");
+      this.edgeList = new HashMap<>();
    }
 
    /**
     * Clears the graph from all data.
     */
    public void clear() {
-      // STUDENT TODO
+      edgeList.clear();
    }
 
    /**
@@ -92,8 +91,7 @@ public class Graph<T> {
     * @return Returns the created vertex, placed in the graph's edge list.
     */
    public Vertex<T> createVertexFor(T element) {
-      // STUDENT TODO
-      return null;
+      return new Vertex<>(element);
    }
 
    /**
@@ -102,8 +100,7 @@ public class Graph<T> {
     * @return A Set with all the vertices of the graph.
     */
    public Set<Vertex<T>> getVertices() {
-      // STUDENT TODO
-      return null;
+      return edgeList.keySet();
    }
 
    /**
@@ -116,7 +113,12 @@ public class Graph<T> {
     * @param weight The weight of the edge.
     */
    public void addEdge(Edge.EdgeType type, Vertex<T> source, Vertex<T> destination, double weight) {
-      // STUDENT TODO
+      Edge<T> edge = new Edge<>(source, destination, weight);
+      edgeList.get(source).add(edge);
+      if (type == EdgeType.UNDIRECTED) {
+         Edge<T> oppositeEdge = new Edge<>(destination, source, weight);
+         edgeList.get(destination).add(oppositeEdge);
+      }
    }
 
    /**
@@ -128,7 +130,7 @@ public class Graph<T> {
     * @param weight The weight of the edge.
     */
    public void addDirectedEdge(Vertex<T> source, Vertex<T> destination, double weight) {
-      // STUDENT TODO
+      addEdge(EdgeType.DIRECTED, source, destination, weight);
    }
 
    /**
@@ -139,8 +141,7 @@ public class Graph<T> {
     * @return Returns the edges of the vertex or an empty list if no edges from the source.
     */
    public List<Edge<T>> getEdges(Vertex<T> source) {
-      // STUDENT TODO
-      return null;
+      return edgeList.get(source);
    }
 
    /**
@@ -152,7 +153,12 @@ public class Graph<T> {
     * @return The vertex containing the node, or null if no vertex contains the element.
     */
    public Vertex<T> getVertexFor(T element) {
-      // STUDENT TODO
+      for (Map.Entry<Vertex<T>, List<Edge<T>>> entry: edgeList.entrySet()) {
+         T currentElement = entry.getKey().getElement();
+         if (element.equals(currentElement)) {
+            return entry.getKey();
+         }
+      }
       return null;
    }
 
