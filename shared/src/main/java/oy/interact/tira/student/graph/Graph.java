@@ -17,6 +17,7 @@ import java.util.Hashtable;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Stack;
 
 /**
  * Implementation of the graph data structure and associated algorithms.
@@ -227,8 +228,40 @@ public class Graph<T> {
     * @return Returns all the visited vertices traversed while doing DFS.
     */
    public List<Vertex<T>> depthFirstSearch(Vertex<T> from, Vertex<T> target) {
-      // STUDENT TODO
-      return null;
+      List<Vertex<T>> result = new ArrayList<>();
+      if (edgeList.isEmpty()) {
+         return result;
+      }
+
+      Stack<Vertex<T>> verticesToHandle = new Stack<>();
+      Set<Vertex<T>> visitedVertices = new HashSet<>();
+      verticesToHandle.push(from);
+      visitedVertices.add(from);
+      result.add(from);
+      listener.pathChanged(from);
+
+      while (!verticesToHandle.isEmpty() && !visitedVertices.contains(target)) {    
+         Vertex<T> currentVertex = verticesToHandle.peek();
+
+         boolean foundNewEdge = false;
+         for (Edge<T> edge: edgeList.get(currentVertex)) {
+            Vertex<T> next = edge.getDestination();
+            if (!visitedVertices.contains(next)) {
+               verticesToHandle.push(next);
+               visitedVertices.add(currentVertex);
+               result.add(currentVertex);
+               listener.pathChanged(currentVertex);
+
+               foundNewEdge = true;
+               break;
+            }
+         }
+         if (!foundNewEdge) {
+            verticesToHandle.pop();
+         }
+      }
+
+      return result;
    }
    
    // Dijkstra starts here.
