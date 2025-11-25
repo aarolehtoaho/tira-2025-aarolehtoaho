@@ -91,7 +91,9 @@ public class Graph<T> {
     * @return Returns the created vertex, placed in the graph's edge list.
     */
    public Vertex<T> createVertexFor(T element) {
-      return new Vertex<>(element);
+      Vertex<T> vertex = new Vertex<>(element);
+      edgeList.put(vertex, new ArrayList<>());
+      return vertex;
    }
 
    /**
@@ -180,8 +182,32 @@ public class Graph<T> {
     *         they were found.
     */
    public List<Vertex<T>> breadthFirstSearch(Vertex<T> from, Vertex<T> target) {
-      // STUDENT TODO      
-      return null;
+      List<Vertex<T>> result = new ArrayList<>();
+      if (edgeList.isEmpty()) {
+         return result;
+      }
+
+      Queue<Vertex<T>> verticesToHandle = new LinkedList<>();
+      Set<Vertex<T>> visitedVertices = new HashSet<>();
+      verticesToHandle.add(from);
+
+      while (!verticesToHandle.isEmpty()) {
+         Vertex<T> currentVertex = verticesToHandle.remove();
+         visitedVertices.add(currentVertex);
+         result.add(currentVertex);
+         listener.pathChanged(currentVertex);
+         if (visitedVertices.contains(target)) {
+            break;
+         }
+         for (Edge<T> edge: edgeList.get(currentVertex)) {
+            Vertex<T> next = edge.getDestination();
+            if (!visitedVertices.contains(next)) {
+               verticesToHandle.add(next);
+            }
+         }
+      }
+
+      return result;
    }
 
    /**
