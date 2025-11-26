@@ -381,9 +381,29 @@ public class Graph<T> {
 
       paths.put(start, visit);
 
-      // STUDENT: TODO implement the algorithm below using:
-      // - a priority queue
-      // - helper method distance you implement
+      Comparator<Vertex<T>> priorityComparator = new Comparator<>() {
+         @Override
+         public int compare(Vertex<T> vertex1, Vertex<T> vertex2) {
+            return (int)(distance(vertex1, paths) - distance(vertex2, paths));
+         }
+      };
+      PriorityQueue<Vertex<T>> vertexQueueByDistance = new PriorityQueue<>(priorityComparator);
+
+      vertexQueueByDistance.add(start);
+      while (!vertexQueueByDistance.isEmpty()) {
+         Vertex<T> currentVertex = vertexQueueByDistance.remove();
+         for (Edge<T> edge: edgeList.get(currentVertex)) {
+            Vertex<T> nextVertex = edge.getDestination();
+            boolean nextVertexInPath = paths.containsKey(nextVertex);
+            boolean newDistanceLonger = distance(currentVertex, paths) + edge.getWeigth() >= distance(nextVertex, paths);
+            if (nextVertexInPath && newDistanceLonger) {
+               continue;
+            }
+            paths.get(nextVertex).type = Visit.Type.EDGE;
+            paths.get(nextVertex).edge = edge;
+            vertexQueueByDistance.add(nextVertex);
+         }
+      }
 
       return paths;
    }
