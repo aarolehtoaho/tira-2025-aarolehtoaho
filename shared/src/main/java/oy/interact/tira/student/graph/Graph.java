@@ -341,11 +341,29 @@ public class Graph<T> {
     */
    public List<Edge<T>> route(Vertex<T> toDestination, Map<Vertex<T>, Visit<T>> paths) {
       List<Edge<T>> path = new ArrayList<>();
-      // STUDENT: TODO implement the algorithm below
+
+      Vertex<T> previousVertex = toDestination;
+      Visit<T> visit = paths.get(previousVertex);
+      while (visit.type != Visit.Type.START) {
+         path.add(visit.edge);
+         previousVertex = visit.edge.getSource();
+         visit = paths.get(previousVertex);
+      }
 
       return path;
    }
-   
+
+   public double distance(Vertex<T> destination, Map<Vertex<T>, Visit<T>> paths) {
+      double distanceByWeight = 0.0;
+
+      List<Edge<T>> path = route(destination, paths);
+      for (Edge<T> edge: path) {
+         distanceByWeight += edge.getWeigth();
+      }
+
+      return distanceByWeight;
+   }
+
    /**
     * Finds the shortest paths in the graph from the starting vertex.
     *
