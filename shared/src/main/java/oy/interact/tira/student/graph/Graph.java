@@ -197,7 +197,7 @@ public class Graph<T> {
          visitedVertices.add(currentVertex);
          result.add(currentVertex);
          listener.pathChanged(currentVertex);
-         if (visitedVertices.contains(target)) {
+         if (target != null && visitedVertices.contains(target)) {
             break;
          }
          for (Edge<T> edge: edgeList.get(currentVertex)) {
@@ -240,7 +240,7 @@ public class Graph<T> {
       result.add(from);
       listener.pathChanged(from);
 
-      while (!verticesToHandle.isEmpty() && !visitedVertices.contains(target)) {    
+      while (!verticesToHandle.isEmpty() && (target == null || !visitedVertices.contains(target))) {    
          Vertex<T> currentVertex = verticesToHandle.peek();
 
          boolean foundNewEdge = false;
@@ -248,9 +248,9 @@ public class Graph<T> {
             Vertex<T> next = edge.getDestination();
             if (!visitedVertices.contains(next)) {
                verticesToHandle.push(next);
-               visitedVertices.add(currentVertex);
-               result.add(currentVertex);
-               listener.pathChanged(currentVertex);
+               visitedVertices.add(next);
+               result.add(next);
+               listener.pathChanged(next);
 
                foundNewEdge = true;
                break;
