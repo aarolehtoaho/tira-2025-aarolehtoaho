@@ -191,10 +191,10 @@ public class Graph<T> {
       Queue<Vertex<T>> verticesToHandle = new LinkedList<>();
       Set<Vertex<T>> visitedVertices = new HashSet<>();
       verticesToHandle.add(from);
+      visitedVertices.add(from);
 
       while (!verticesToHandle.isEmpty()) {
          Vertex<T> currentVertex = verticesToHandle.remove();
-         visitedVertices.add(currentVertex);
          result.add(currentVertex);
          listener.pathChanged(currentVertex);
          if (target != null && visitedVertices.contains(target)) {
@@ -204,6 +204,7 @@ public class Graph<T> {
             Vertex<T> next = edge.getDestination();
             if (!visitedVertices.contains(next)) {
                verticesToHandle.add(next);
+               visitedVertices.add(next);
             }
          }
       }
