@@ -330,7 +330,7 @@ public class Graph<T> {
 
          result.pathFound = true;
          result.path = currentPath;
-         result.steps = currentPath.size();
+         result.steps = currentPath.size() - 1;
       }
 
       if (result.pathFound) {
@@ -356,10 +356,12 @@ public class Graph<T> {
 
       Vertex<T> previousVertex = toDestination;
       Visit<T> visit = paths.get(previousVertex);
+      assert visit != null;
       while (visit.type != Visit.Type.START) {
          path.add(0, visit.edge);
          previousVertex = visit.edge.getSource();
          visit = paths.get(previousVertex);
+         assert visit != null;
       }
 
       return path;
@@ -405,11 +407,15 @@ public class Graph<T> {
          Vertex<T> currentVertex = vertexQueueByDistance.remove();
          for (Edge<T> edge: edgeList.get(currentVertex)) {
             Vertex<T> nextVertex = edge.getDestination();
+
             boolean nextVertexInPath = paths.containsKey(nextVertex);
-            boolean newDistanceLonger = distance(currentVertex, paths) + edge.getWeigth() >= distance(nextVertex, paths);
-            if (nextVertexInPath && newDistanceLonger) {
-               continue;
+            if (nextVertexInPath) {
+               boolean newDistanceLonger = distance(currentVertex, paths) + edge.getWeigth() >= distance(nextVertex, paths);
+               if (newDistanceLonger) {
+                  continue;
+               }
             }
+
             paths.put(nextVertex, new Visit<>(Visit.Type.EDGE, edge));
             vertexQueueByDistance.add(nextVertex);
             listener.pathChanged(nextVertex);
