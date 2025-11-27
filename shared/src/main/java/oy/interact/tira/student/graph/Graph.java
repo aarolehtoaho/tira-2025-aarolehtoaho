@@ -317,10 +317,22 @@ public class Graph<T> {
       result.totalWeigth = 0.0;
       // This current path will then be returned with DijkstraResult as the path found
       ArrayList<T> currentPath = new ArrayList<>();
-      // STUDENT: TODO implement the algorithm below
 
+      Map<Vertex<T>, Visit<T>> shortestPaths = shortestPathsFrom(start);
+      if (shortestPaths.containsKey(end)) {
+         List<Edge<T>> pathToEnd = route(end, shortestPaths);
 
-      // STUDENT: implement the algorithm above under the previous comment.
+         currentPath.add(pathToEnd.getFirst().getSource().getElement());
+         for (Edge<T> edge: pathToEnd) {
+            currentPath.add(edge.getDestination().getElement());
+            result.totalWeigth += edge.getWeigth();
+         }
+
+         result.pathFound = true;
+         result.path = currentPath;
+         result.steps = currentPath.size();
+      }
+
       if (result.pathFound) {
          result.path = currentPath;
       }
@@ -345,7 +357,7 @@ public class Graph<T> {
       Vertex<T> previousVertex = toDestination;
       Visit<T> visit = paths.get(previousVertex);
       while (visit.type != Visit.Type.START) {
-         path.add(visit.edge);
+         path.add(0, visit.edge);
          previousVertex = visit.edge.getSource();
          visit = paths.get(previousVertex);
       }
@@ -375,11 +387,9 @@ public class Graph<T> {
     * @see oy.tol.tira.graph.Graph#route(Vertex, Map)
     */
    public Map<Vertex<T>, Visit<T>> shortestPathsFrom(Vertex<T> start) {
-      Visit<T> visit = new Visit<>();
-      visit.type = Visit.Type.START;
       Map<Vertex<T>, Visit<T>> paths = new HashMap<>();
 
-      paths.put(start, visit);
+      paths.put(start, new Visit<>());
 
       Comparator<Vertex<T>> priorityComparator = new Comparator<>() {
          @Override
@@ -390,6 +400,7 @@ public class Graph<T> {
       PriorityQueue<Vertex<T>> vertexQueueByDistance = new PriorityQueue<>(priorityComparator);
 
       vertexQueueByDistance.add(start);
+      listener.pathChanged(start);
       while (!vertexQueueByDistance.isEmpty()) {
          Vertex<T> currentVertex = vertexQueueByDistance.remove();
          for (Edge<T> edge: edgeList.get(currentVertex)) {
@@ -399,19 +410,15 @@ public class Graph<T> {
             if (nextVertexInPath && newDistanceLonger) {
                continue;
             }
-            paths.get(nextVertex).type = Visit.Type.EDGE;
-            paths.get(nextVertex).edge = edge;
+            paths.put(nextVertex, new Visit<>(Visit.Type.EDGE, edge));
             vertexQueueByDistance.add(nextVertex);
+            listener.pathChanged(nextVertex);
          }
       }
 
       return paths;
    }
 
-   // STUDENTS: TODO: Uncomment the code below and use it as a sample on how
-   // to interate over vertices and edges in one situation.
-   // If you use some other name for your edge list than edgeList, then
-   // rename that in the code below! Otherwise you will have compiler errors.
    /**
     * Provides a string representation of the graph, printing  out the vertices and edges.
     * <p>
@@ -432,21 +439,21 @@ public class Graph<T> {
    @Override
    public String toString() {
       StringBuilder output = new StringBuilder();
-      // for (Map.Entry<Vertex<T>, List<Edge<T>>> entry : edgeList.entrySet()) {
-      //    output.append("[");
-      //    output.append(entry.getKey().toString());
-      //    output.append("] -> [ ");
-      //    int counter = 0;
-      //    int count = entry.getValue().size();
-      //    for (Edge<T> edge : entry.getValue()) {
-      //       output.append(edge.getDestination().toString());
-      //       if (counter < count - 1) {
-      //          output.append(", ");
-      //       }
-      //       counter++;
-      //    }
-      //    output.append(" ]\n");
-      // }
+      for (Map.Entry<Vertex<T>, List<Edge<T>>> entry : edgeList.entrySet()) {
+         output.append("[");
+         output.append(entry.getKey().toString());
+         output.append("] -> [ ");
+         int counter = 0;
+         int count = entry.getValue().size();
+         for (Edge<T> edge : entry.getValue()) {
+            output.append(edge.getDestination().toString());
+            if (counter < count - 1) {
+               output.append(", ");
+            }
+            counter++;
+         }
+         output.append(" ]\n");
+      }
       return output.toString();
    }
 }
