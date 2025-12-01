@@ -94,9 +94,7 @@ public class MazeNode implements Comparable<MazeNode> {
 
    @Override
    public int hashCode() {
-      // STUDENT: TODO: implement an efficient algorithm for calculating 
-      // hash from the coordinates.
-      return 0;
+      return (xCoordinate << 16) | yCoordinate;
    }
 
    @Override

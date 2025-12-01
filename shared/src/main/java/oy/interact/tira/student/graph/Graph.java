@@ -322,9 +322,13 @@ public class Graph<T> {
       if (shortestPaths.containsKey(end)) {
          List<Edge<T>> pathToEnd = route(end, shortestPaths);
 
-         currentPath.add(pathToEnd.getFirst().getSource().getElement());
+         Vertex<T> startVertex = pathToEnd.getFirst().getSource();
+         currentPath.add(startVertex.getElement());
+         listener.pathChanged(startVertex);
          for (Edge<T> edge: pathToEnd) {
-            currentPath.add(edge.getDestination().getElement());
+            Vertex<T> nextVertex = edge.getDestination();
+            currentPath.add(nextVertex.getElement());
+            listener.pathChanged(nextVertex);
             result.totalWeigth += edge.getWeigth();
          }
 
@@ -402,7 +406,6 @@ public class Graph<T> {
       PriorityQueue<Vertex<T>> vertexQueueByDistance = new PriorityQueue<>(priorityComparator);
 
       vertexQueueByDistance.add(start);
-      listener.pathChanged(start);
       while (!vertexQueueByDistance.isEmpty()) {
          Vertex<T> currentVertex = vertexQueueByDistance.remove();
          for (Edge<T> edge: edgeList.get(currentVertex)) {
@@ -418,7 +421,6 @@ public class Graph<T> {
 
             paths.put(nextVertex, new Visit<>(Visit.Type.EDGE, edge));
             vertexQueueByDistance.add(nextVertex);
-            listener.pathChanged(nextVertex);
          }
       }
 
