@@ -33,10 +33,13 @@ public class BSTBookImplementation extends BookBase {
 
     @Override
     protected void insert(String word) {
-        Integer oldCount = words.add(word, 1);
-        if (oldCount != null) {
-            words.add(word, oldCount + 1);
+        Integer count = words.get(word);
+        if (count == null) {
+            count = 1;
+        } else {
+            count++;
         }
+        words.add(word, count);
     }
 
     @Override
